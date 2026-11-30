@@ -244,7 +244,7 @@ export function Sidebar() {
           </nav>
 
           {/* FOOTER: card tipo "usuario" */}
-          <div className="mt-4 px-3">
+          {/* <div className="mt-4 px-3">
             {mini ? (
               <div
                 title="Secretaría de Modernización"
@@ -267,7 +267,7 @@ export function Sidebar() {
                 </div>
               </div>
             )}
-          </div>
+          </div> */}
         </aside>
       </div>
     </>
