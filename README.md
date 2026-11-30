@@ -1,6 +1,6 @@
 # Manual de Identidad · Secretaría de Modernización
 
-Todos los proyectos de la oficina en un solo lugar: qué estilos usamos, qué componentes se pueden reutilizar y quién tiene la culpa de cada decisión de diseño.
+Todos los proyectos de la oficina en un solo lugar: qué estilos usamos, qué componentes se pueden reutilizar, qué tecnologías conviene usar y quién tiene la culpa de cada decisión de diseño.
 
 **Este manual es de todo el equipo.** Si trabajaste en un proyecto, podés (y deberías) agregarlo, completar su ficha o sumar componentes. No hace falta pedir permiso: hacé tu rama, cargá lo tuyo y abrí un PR.
 
@@ -11,18 +11,37 @@ pnpm install
 pnpm dev
 ```
 
-Antes de subir cambios, corré `pnpm build` para asegurarte de que compila.
+Antes de subir cambios, corré `pnpm build` para asegurarte de que compila (y `pnpm lint` si querés revisar el código).
 
-## Qué hay adentro
+Stack: React 19 + TypeScript + Vite, Tailwind CSS v4, `react-router-dom`, `lucide-react` y `motion`.
 
-| Carpeta | Qué tiene |
+## Qué tiene el manual
+
+| Sección | Ruta | Qué hay |
+| --- | --- | --- |
+| **Home** | `/` | Presentación, **Fundamentos** de la marca (colores oficiales, tipografía, reglas del logo) y el carrusel del equipo |
+| **Proyectos** | `/expediente/:id` | La ficha de cada proyecto: descripción, stack, componentes, capturas, links y el equipo con sus caricaturas |
+| **Layouts** | `/footers`, `/navbars`, `/sidebars`, `/homes` | Código de layouts reutilizables para copiar |
+| **Kit UI** | `/ui` | Botones, formularios, tablas, alertas, modal, etc., con vista previa en vivo y descarga en zip |
+| **Tecnologías** | `/tecnologias` | Guías con cuándo usar cada cosa, paso a paso, código y prompts para la IA |
+| **Testing** | `/testing/:id` | Teoría de testing y QA |
+
+Todo se encuentra con el **buscador** de arriba (`Ctrl + K`). El sidebar se puede colapsar y el sitio tiene modo claro y oscuro.
+
+## Qué hay adentro del repo
+
+| Carpeta / archivo | Qué tiene |
 | --- | --- |
-| `src/content/proyectos.ts` | La ficha de cada proyecto (lo que se ve en el sidebar y en la pestaña General) |
-| `src/content/front/` | El contenido de la pestaña **Front** de cada proyecto |
-| `src/content/registro.ts` | Conecta cada proyecto con su pestaña Front |
-| `src/snippets/` | Código de layouts reutilizables (footers, navbars, sidebars, homes) |
-| `src/ui/` | **Kit UI**: botones, formularios, tablas, alertas, etc. para copiar a otros proyectos |
-| `public/` | Imágenes, logos y caricaturas |
+| `src/content/proyectos.ts` | La ficha de cada proyecto y su equipo |
+| `src/content/tecnologias.ts` | Las guías de la sección Tecnologías (y sus categorías) |
+| `src/content/paletas.ts` | Las paletas de la Caja de herramientas |
+| `src/content/testing.ts` | Los cursos de la sección Testing |
+| `src/components/home/` | Hero, Fundamentos, carrusel del equipo y foto de fondo del Home |
+| `src/components/tecnologias/` | Los bloques interactivos de las guías (demo de Motion, conversor JSON, paletas, ejemplos) |
+| `src/snippets/` | Código de los layouts (footers, navbars, sidebars, homes) |
+| `src/ui/` | **Kit UI** para copiar a otros proyectos |
+| `public/` | Logos, caricaturas, capturas de proyectos y de paletas |
+| `.claude/skills/estilos-manual-identidad/` | Skill para que Claude replique el estilo de este manual en otro sistema |
 
 ## Agregar un proyecto
 
@@ -31,7 +50,7 @@ Antes de subir cambios, corré `pnpm build` para asegurarte de que compila.
 
    ```ts
    const equipoMiProyecto: Miembro[] = [
-     { nombre: "Franco", rol: "Front", imagen: "/caricaturas/franco.png", color: "#DBEAFE" },
+     { nombre: "Franco", rol: "Front", imagen: "/caricaturas/franco.webp", color: "#DBEAFE" },
    ];
    ```
 
@@ -57,19 +76,11 @@ Antes de subir cambios, corré `pnpm build` para asegurarte de que compila.
 
 Listo: aparece solo en el sidebar y en el buscador.
 
-### Sumar la pestaña Front
-
-1. Creá `src/content/front/MiProyecto.tsx` con un `export default function` (usá `RrhhAsistencia.tsx` de ejemplo).
-2. Registralo en `src/content/registro.ts` con el **mismo `id`** del proyecto:
-
-   ```ts
-   "mi-proyecto": lazy(() => import("../content/front/MiProyecto")),
-   ```
-
 ### Sobre las imágenes
 
 - Guardalas en `public/<nombre-del-proyecto>/`.
-- Usá **.webp** o **.avif** y achicalas antes de subirlas (con 1600px de ancho alcanza). Una captura en PNG puede pesar 10 veces más.
+- Usá **.webp** o **.avif** y achicalas antes de subirlas (con 1600px de ancho alcanza; [Squoosh](https://squoosh.app) lo hace en el navegador). Una captura en PNG puede pesar 10 veces más.
+- Las caricaturas van en `public/caricaturas/`, también en `.webp`.
 - Para componentes no hace falta captura: mostrá el componente renderizado en vivo, como en la página del Kit UI.
 
 ## Agregar un layout (footer, navbar, sidebar, home)
@@ -81,7 +92,7 @@ Listo: aparece solo en el sidebar y en el buscador.
 
 La carpeta `src/ui/` tiene componentes chicos listos para usar en cualquier proyecto nuevo o existente. Se pueden ver y descargar en la sección **Kit UI** del manual (`/ui`).
 
-**Para usarlo en tu proyecto:** copiá la carpeta a `src/ui`, instalá `lucide-react` (y tené Tailwind CSS v4), e importá:
+**Para usarlo en tu proyecto:** descargá el zip (o copiá la carpeta) a `src/ui`, instalá `lucide-react` (y tené Tailwind CSS v4), e importá:
 
 ```tsx
 import { Boton, Input, Alerta } from "./ui";
@@ -93,6 +104,47 @@ import { Boton, Input, Alerta } from "./ui";
 2. Exportalo en `src/ui/index.ts`.
 3. Sumá su vista previa en `src/pages/KitUIPage.tsx`. El código y el zip se arman solos a partir de los archivos.
 
+## Tecnologías
+
+Guías cortas y prácticas, agrupadas en cuatro categorías:
+
+| Categoría | Guías |
+| --- | --- |
+| Diseño y estilo | Motion (con demo en vivo y el loader real de la Hemeroteca), Canva, **Caja de herramientas** |
+| Frameworks | Angular, NestJS |
+| Datos | PostgreSQL + pgAdmin, PocketBase, JSON y conversiones (con conversor en vivo) |
+| Despliegues | Netlify |
+
+Cada guía tiene: resumen, nivel, cuándo usarla y cuándo no, un paso a paso con código y, en algunos pasos, un **prompt** listo para copiarle a la IA.
+
+**Para agregar una guía:** sumá un objeto al array `tecnologias` en `src/content/tecnologias.ts` (copiá una existente). Aparece sola en el sidebar, en `/tecnologias` y en el buscador. Si necesita un bloque interactivo, crealo en `src/components/tecnologias/`, agregá su clave al campo `demo` y registralo en `src/pages/TecnologiaPage.tsx`.
+
+En los textos de los pasos: línea en blanco = párrafo nuevo, líneas que empiezan con `•` = lista, y `` `backticks` `` = código.
+
+### Caja de herramientas y paletas
+
+La guía **Caja de herramientas** (`/tecnologias/recursos-diseno`) es el punto de partida para darle identidad propia a un sitio público o personal:
+
+- **Paletas que funcionan**: paletas de tres colores (regla 60 · 30 · 10: fondo, texto y acento) sacadas de diseños de referencia, con una vista previa pintada y la captura original. La primera es la identidad oficial **Muni Catamarca Capital**.
+  - Tocá un color para copiar su hex.
+  - **Copiar concepto** copia colores, vibra, estilo y reglas en un texto listo para pegarle a la IA.
+- **Páginas recomendadas**: colores (Coolors, UI Colors), tipografías (Google Fonts, Fontshare), íconos e ilustraciones (Lucide, unDraw, Storyset), fondos (Haikei, fffuel), componentes (Uiverse, shadcn/ui, Magic UI) e imágenes (Squoosh, Unsplash, LottieFiles).
+- **Paso a paso**: elegir una paleta, pasarle el concepto a la IA, buscar la tipografía en Google Fonts o Fontshare, y adaptar íconos, fondos, fotos y componentes a esos colores.
+
+Los sistemas internos no cambian de paleta: usan los colores del manual.
+
+**Para agregar una paleta:** sumá un objeto al array `paletas` en `src/content/paletas.ts` (nombre, sensación, ideal para, los tres colores, un título de ejemplo y la lista `estilo`). La captura va en `public/paletas/` en `.jpg` o `.webp`. Sumala también a la tabla de `.claude/skills/estilos-manual-identidad/referencias/paletas.md`.
+
+## Testing
+
+Los cursos están en `src/content/testing.ts`. Cada curso tiene temas, y cada tema se arma con bloques (`texto`, `lista`, `tarjetas`, `comparacion`, `mitos`, `pasos`). Para sumar contenido, agregá temas al array `temas` del curso.
+
 ## Colores de este manual
 
 Los colores del sitio están definidos una sola vez en `src/index.css` (modo claro y oscuro). En los componentes se usan por nombre: `bg-fondo`, `bg-superficie`, `text-texto`, `border-borde`, `text-acento`, `bg-marca`. Para cambiar un color en todo el sitio, se cambia solo ahí.
+
+Los colores **oficiales de la Muni** (sacados del isologotipo) están en la sección Fundamentos del Home: azul institucional `#0B2454`, celeste `#45B5DB` y naranja `#F0901B`.
+
+## Skill para Claude
+
+En `.claude/skills/estilos-manual-identidad/` hay una skill que describe el estilo de este manual (tokens, recetas de clases, plantillas de código y paletas de referencia) para replicarlo en otro sistema. Si cambiás algo visual importante del manual, actualizala también.

@@ -14,11 +14,41 @@ export interface Paleta {
   acento: Color;
   acento2?: Color;
   titulo: [string, string];
-  imagen: string;
+  // Captura de referencia. Si no hay, la card muestra el logo de la Muni.
+  imagen?: string;
   estilo: string[];
+  // true = sin serif itálica: la palabra destacada va en el color de acento.
+  sinSerif?: boolean;
+  // Reglas extra que se suman al "Copiar concepto".
+  reglas?: string[];
 }
 
 export const paletas: Paleta[] = [
+  {
+    nombre: "Muni Catamarca Capital",
+    sensacion: "Institucional, clara, confiable y cercana",
+    idealPara: "Sitios y sistemas oficiales de la Municipalidad",
+    fondo: { nombre: "Blanco", hex: "#FFFFFF" },
+    texto: { nombre: "Azul institucional", hex: "#0B2454" },
+    acento: { nombre: "Naranja", hex: "#F0901B" },
+    acento2: { nombre: "Celeste", hex: "#45B5DB" },
+    titulo: ["Sacá tu turno", "sin hacer fila."],
+    sinSerif: true,
+    estilo: [
+      "Fondo blanco, con secciones alternadas en gris muy claro #F8FAFC y bordes/divisores en #E2E8F0",
+      "Títulos en azul institucional, bold; párrafos en #0F172A y textos secundarios (ayudas, fechas) en #64748B",
+      "Una sola familia sans-serif para todo (Inter o la del sistema): negrita para jerarquía, nada de mayúsculas sostenidas en párrafos",
+      "Navbar blanca con el isologotipo de Catamarca Capital a la izquierda y el botón principal en azul institucional a la derecha",
+      "Debajo de la navbar, una franja fina en degradé azul → celeste → naranja como firma de la marca",
+      "Celeste para links, foco y barritas decorativas arriba de las cards; naranja solo en acentos puntuales, nunca en fondos grandes",
+      "Cards blancas con borde fino gris, radio medio (rounded-lg/xl) y sombra suave; nada de vidrio ni neón",
+    ],
+    reglas: [
+      "Logo: versión a color sobre fondos blancos o claros; versión blanca sobre el azul institucional o sobre fotos. Nunca estirarlo, rotarlo, recolorearlo ni ponerle sombras; mínimo 32px de alto y con aire alrededor.",
+      "Si hace falta un bloque de color pleno (hero, footer), que sea azul institucional #0B2454 con texto blanco.",
+      'Tono de los textos: español rioplatense, cercano y claro ("Sacá tu turno", "Consultá tu deuda").',
+    ],
+  },
   {
     nombre: "SaaS elegante",
     imagen: "/paletas/saas-elegante.jpg",
@@ -271,7 +301,9 @@ export function conceptoPaleta(p: Paleta): string {
   ];
   if (p.acento2) {
     colores.push(
-      `- Acento secundario (muy poco): ${p.acento2.nombre} ${p.acento2.hex} → botones o etiquetas puntuales.`,
+      `- Acento secundario (muy poco): ${p.acento2.nombre} ${p.acento2.hex} → ${
+        p.sinSerif ? "links, foco y detalles decorativos" : "botones o etiquetas puntuales"
+      }.`,
     );
   }
 
@@ -288,11 +320,14 @@ export function conceptoPaleta(p: Paleta): string {
     `Estilo visual:`,
     ...p.estilo.map((e) => `- ${e}.`),
     ``,
-    `Ejemplo de título: "${p.titulo[0]} ${p.titulo[1]}" (la parte "${p.titulo[1]}" destacada en serif itálica o en el color de acento).`,
+    `Ejemplo de título: "${p.titulo[0]} ${p.titulo[1]}" (la parte "${p.titulo[1]}" destacada ${
+      p.sinSerif ? "en el color de acento, misma tipografía" : "en serif itálica o en el color de acento"
+    }).`,
     ``,
     `Reglas:`,
     `- No agregues otros colores fuera de la paleta (salvo blanco/negro para sombras sutiles).`,
     `- El acento es escaso: si aparece en todos lados deja de ser acento.`,
     `- Cuidá el contraste del texto para que se lea bien (WCAG AA).`,
+    ...(p.reglas ?? []).map((r) => `- ${r}`),
   ].join("\n");
 }

@@ -3,6 +3,7 @@ import { Check, Sparkles } from "lucide-react";
 import { conceptoPaleta, paletas, type Color, type Paleta } from "../../content/paletas";
 
 const CONCEPTO = "concepto";
+const LOGO_BLANCO = "/-Isologotipo_Catamarca Capital_blanco.png";
 
 function textoSobre(hex: string) {
   const n = parseInt(hex.slice(1), 16);
@@ -45,24 +46,35 @@ function TarjetaPaleta({ p }: { p: Paleta }) {
 
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-borde bg-superficie shadow-lg">
-      {/* Captura de referencia: de dónde salió la paleta. Click la abre entera. */}
-      <a
-        href={p.imagen}
-        target="_blank"
-        rel="noreferrer"
-        title="Ver la referencia completa"
-        className="group relative block aspect-16/10 overflow-hidden bg-black"
-      >
-        <img
-          src={p.imagen}
-          alt={`Diseño de referencia de la paleta ${p.nombre}`}
-          loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-        />
-        <span className="absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-          Referencia
-        </span>
-      </a>
+      {/* Captura de referencia: de dónde salió la paleta. Click la abre entera.
+          Sin captura (la paleta de la Muni), se muestra el isologotipo. */}
+      {p.imagen ? (
+        <a
+          href={p.imagen}
+          target="_blank"
+          rel="noreferrer"
+          title="Ver la referencia completa"
+          className="group relative block aspect-16/10 overflow-hidden bg-black"
+        >
+          <img
+            src={p.imagen}
+            alt={`Diseño de referencia de la paleta ${p.nombre}`}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+          <span className="absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+            Referencia
+          </span>
+        </a>
+      ) : (
+        <div className="relative flex aspect-16/10 items-center justify-center bg-[#0B2454]">
+          <img src={LOGO_BLANCO} alt="Isologotipo de Catamarca Capital" className="h-14 w-auto object-contain sm:h-16" />
+          <span className="absolute top-2 left-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white animate-pulse">
+            Identidad oficial
+          </span>
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5 bg-linear-to-r from-[#0B2454] via-[#45B5DB] to-[#F0901B]" />
+        </div>
+      )}
 
       {/* Vista previa: mini hero pintado con la paleta (60 / 30 / 10) */}
       <div style={{ backgroundColor: p.fondo.hex, color: p.texto.hex }} className="relative overflow-hidden p-5">
@@ -75,7 +87,12 @@ function TarjetaPaleta({ p }: { p: Paleta }) {
           {p.nombre}
         </p>
         <p className="mt-1 text-2xl leading-tight font-black tracking-tight">
-          {p.titulo[0]} <span className="font-serif font-medium italic">{p.titulo[1]}</span>
+          {p.titulo[0]}{" "}
+          {p.sinSerif ? (
+            <span style={{ color: p.acento.hex }}>{p.titulo[1]}</span>
+          ) : (
+            <span className="font-serif font-medium italic">{p.titulo[1]}</span>
+          )}
         </p>
         <span
           style={{ backgroundColor: p.acento.hex, color: textoSobre(p.acento.hex) }}

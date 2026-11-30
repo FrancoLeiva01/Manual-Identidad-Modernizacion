@@ -16,6 +16,7 @@ Todas las paletas son de **tres colores**:
 
 | Nombre | Fondo (60) | Texto (30) | Acento (10) | Sensación | Ideal para | Captura |
 | --- | --- | --- | --- | --- | --- | --- |
+| **Muni Catamarca Capital** | Blanco `#FFFFFF` | Azul institucional `#0B2454` | Naranja `#F0901B` (+ Celeste `#45B5DB` en links y detalles) | Institucional, clara, cercana | Sitios y sistemas oficiales de la Muni | (logo, sin captura) |
 | SaaS elegante | Cream `#F3EEE3` | Ink Black `#111111` | Burnt Orange `#D9541E` | Cara, tranquila, editorial | Landings de servicios, portfolios | [ver](inspiracion/paleta-saas-elegante.png) |
 | Arquitectura | Teal `#0F766E` | Warm Ivory `#FFFBEB` | Orange `#F97316` | Sobria, técnica | Patrimonio Urbano, obras | [ver](inspiracion/paleta-arquitectura.png) |
 | Editorial costero | Ice Blue `#ECFEFF` | Ocean Teal `#0E7490` | Coral Pink `#FB7185` | Fresca, de revista | Turismo, cultura, eventos | [ver](inspiracion/paleta-editorial-costero.png) |
@@ -35,6 +36,8 @@ Todas las paletas son de **tres colores**:
 Los hex de Interiorismo y Amigable son aproximados (sacados a ojo de la captura), igual que el fondo y el texto de Producto nocturno y Militar arena (muestreados de la landing); el resto vienen escritos en el video.
 
 Cada paleta de `src/content/paletas.ts` tiene además una lista `estilo` y la card tiene un botón **Copiar concepto** que arma un prompt (colores + vibra + estilo + reglas) para pegarle a una IA.
+
+**Muni Catamarca Capital** es la identidad oficial (los mismos colores de Fundamentos, sacados del isologotipo): va primera en la grilla, no usa serif itálica (la palabra destacada va en naranja) y su "Copiar concepto" suma las reglas del logo y del tono.
 
 Ojo: **Arquitectura** usa el naranja `#F97316` del manual y **Editorial costero** un teal casi igual al cyan del manual: son las más fáciles de combinar con la identidad de la Muni.
 

@@ -505,56 +505,80 @@ Historia de Instagram                 1080 × 1920`,
     ],
     pasos: [
       {
-        titulo: "Elegir una paleta en 5 minutos",
+        titulo: "Elegí una de las paletas de arriba",
         texto:
-          "La receta que casi nunca falla: un color de marca (el protagonista), un color de acento para los botones importantes, y grises para todo lo demás. Generá en Coolors, probá en Realtime Colors y llevá los valores a variables CSS, igual que en el `index.css` de este manual: así cambiás un color en un solo lugar.",
+          "No arranques de cero: de las paletas de arriba, elegí la que mejor le quede al tema (fijate en \"Ideal para\"). Si es un sitio oficial de la Muni, usá \"Muni Catamarca Capital\" sin tocarla.\n\nTocá cada color para copiar su hex y pasalo a variables CSS respetando los roles: el fondo es el 60% de la página, el texto el 30% y el acento el 10% (solo botones principales, una palabra del título y algún detalle). Si el acento aparece en todos lados, deja de ser acento.\n\nSolo si ninguna te sirve, generá una en Coolors con la misma receta de tres colores.",
         codigo: [
           {
             lenguaje: "index.css",
             contenido: `@import "tailwindcss";
 
+/* Ejemplo con la paleta "Editorial costero" */
 :root {
-  --marca: #0e7490;
-  --acento: #f97316;
-  --fondo: #f8fafc;
+  --fondo: #ecfeff;   /* 60% */
+  --texto: #0e7490;   /* 30% */
+  --acento: #fb7185;  /* 10% */
 }
 
 @theme inline {
-  --color-marca: var(--marca);
-  --color-acento: var(--acento);
   --color-fondo: var(--fondo);
+  --color-texto: var(--texto);
+  --color-acento: var(--acento);
 }
-/* Ahora tenés bg-marca, text-acento, bg-fondo, etc. */`,
+/* Ahora tenés bg-fondo, text-texto, bg-acento, etc. */`,
           },
         ],
-        prompt:
-          "Armame una paleta para un sitio de [tema, ej: un food truck municipal] que se sienta [cálido / moderno / institucional]. Dame: color de marca, acento, fondo, superficie, texto y texto suave, en modo claro y oscuro, con contraste AA. Devolvémelo como variables CSS en :root y .dark más el bloque @theme inline de Tailwind v4.",
       },
       {
-        titulo: "Sumar una tipografía de Google Fonts",
+        titulo: "Copiá el concepto y dáselo a tu IA",
         texto:
-          "Una fuente para títulos con personalidad + una neutra para el texto ya cambia muchísimo. Elegí en Google Fonts, copiá el `@import` y registrala en Tailwind v4 con `@theme`. Después la usás con `font-titulo`.",
+          "Cada paleta tiene un botón \"Copiar concepto\": copia los colores con su rol, la vibra y la lista de estilo (tipografía, botones, cards, decoración). Pegalo al principio de tu pedido a la IA y después contale qué página querés. Así todo lo que genere sale con la misma identidad, en vez de un diseño genérico distinto cada vez.",
+        prompt:
+          "[Pegá acá el concepto copiado de la paleta]\n\nCon ese estilo, armame [qué página, ej: la landing de la Hemeroteca] en React + Tailwind v4. Poné los colores como variables CSS en :root con el bloque @theme inline, usá las tipografías que sugiere el concepto cargadas desde Google Fonts o Fontshare, e íconos de lucide-react. Nada de vidrio ni degradés que no estén en el concepto.",
+      },
+      {
+        titulo: "La tipografía, de Google Fonts o Fontshare",
+        texto:
+          "Cada paleta ya sugiere fuentes en su estilo (Instrument Serif, Fraunces, Anton, Satoshi, Playfair Display...). Buscalas en Google Fonts o Fontshare, no en páginas de \"fuentes gratis\" random: esas dos son gratis para uso comercial y se cargan desde un link, sin bajar archivos.\n\nLa regla: máximo dos familias, una con personalidad para los títulos y una neutra para el texto. En Google Fonts elegí solo los pesos que vas a usar (por ejemplo 400 y 700) y copiá el `@import`. En Fontshare, entrá a la fuente → \"Get font\" → copiá el link CSS.",
         codigo: [
           {
             lenguaje: "index.css",
-            contenido: `@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600&display=swap");
+            contenido: `/* Google Fonts: títulos en Fraunces */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,500&display=swap");
+/* Fontshare: texto en Satoshi */
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,700&display=swap");
 @import "tailwindcss";
 
 @theme {
   --font-titulo: "Fraunces", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Satoshi", sans-serif;
 }`,
           },
           {
             lenguaje: "tsx",
-            contenido: `<h1 className="font-titulo text-6xl">Hemeroteca</h1>`,
+            contenido: `<h1 className="font-titulo text-6xl font-bold">
+  El archivo de la ciudad, <span className="italic font-medium text-acento">abierto.</span>
+</h1>`,
           },
         ],
       },
       {
-        titulo: "Un fondo que no sea blanco liso",
+        titulo: "Íconos e ilustraciones con los colores de la paleta",
         texto:
-          'En Haikei elegís un generador (por ejemplo "Layered Waves" o "Blob Scene"), le ponés tus colores y descargás el SVG. Lo dejás en `public/` y lo usás de fondo de una sección. Pesa 2 o 3 KB y le da muchísimo carácter.',
+          "Íconos siempre de Lucide (`lucide-react`), el mismo set que usa este manual: no mezcles con otros sets porque cambia el grosor del trazo. Para ilustraciones, en unDraw cargá el hex del acento de tu paleta antes de descargar, y en Storyset cambiá los colores del editor por los de la paleta. Así no queda una ilustración violeta en un sitio verde.",
+        codigo: [
+          {
+            lenguaje: "tsx",
+            contenido: `import { CalendarDays } from "lucide-react";
+
+<CalendarDays size={20} className="text-acento" />`,
+          },
+        ],
+      },
+      {
+        titulo: "Un fondo que no sea liso",
+        texto:
+          'En Haikei elegí un generador ("Layered Waves", "Blob Scene") y cargá los colores de tu paleta: el fondo y un tono apenas más oscuro, con el acento como mucho en una capa. Descargá el SVG, dejalo en `public/` y usalo de fondo de una sección. Pesa 2 o 3 KB. En fffuel tenés ruido y patrones para lo mismo.',
         codigo: [
           {
             lenguaje: "tsx",
@@ -566,6 +590,11 @@ Historia de Instagram                 1080 × 1920`,
 </section>`,
           },
         ],
+      },
+      {
+        titulo: "Fotos livianas y componentes adaptados",
+        texto:
+          "• Fotos de Unsplash, siempre pasadas por Squoosh a WebP o AVIF y con 1600px de ancho como máximo. Varias paletas quedan mejor con fotos en blanco y negro (`grayscale`) y el acento como único color.\n• Si sacás un componente de Uiverse, shadcn/ui o Magic UI, reemplazá sus colores por tus variables (`bg-acento`, `text-texto`) antes de pegarlo. Si no, cada componente trae su propia paleta y el sitio pierde identidad.\n• Las animaciones de LottieFiles también se pueden recolorear antes de bajarlas.",
       },
     ],
     links: [],
