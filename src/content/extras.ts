@@ -4,8 +4,12 @@ import {
   CalendarDays,
   ChartColumn,
   ClipboardCheck,
+  CloudDownload,
   FileDown,
+  FlaskConical,
   GalleryHorizontal,
+  HardDrive,
+  ListOrdered,
   LockKeyhole,
   MapPinned,
   QrCode,
@@ -192,6 +196,60 @@ export const funcionalidades: Funcionalidad[] = [
     icono: QrCode,
     pedido: "generar códigos QR (por ejemplo, de un turno o comprobante) para mostrar y descargar",
     libs: { react: "qrcode.react", next: "qrcode.react", otros: "la librería qrcode" },
+  },
+  {
+    id: "local",
+    nombre: "Guardar en el navegador",
+    descripcion: "Recuerda borradores y preferencias aunque recargues la página",
+    icono: HardDrive,
+    pedido:
+      "guardar en el navegador (localStorage) los borradores de formularios, los filtros y las preferencias del usuario, para que no se pierdan al recargar o volver otro día; con una clave por app, manejo de errores si el storage no está disponible y un botón para borrar lo guardado",
+    libs: {
+      react: "Zustand con el middleware persist",
+      next: "Zustand con el middleware persist (leído solo en el cliente para evitar errores de hidratación)",
+      vue: "Pinia + pinia-plugin-persistedstate",
+      angular: "un servicio con signals y effect() que sincroniza con localStorage",
+      otros: "localStorage nativo con JSON.parse / JSON.stringify",
+    },
+  },
+  {
+    id: "api",
+    nombre: "Datos de una API",
+    descripcion: "Trae información del servidor con carga, error y reintento",
+    icono: CloudDownload,
+    pedido:
+      "traer los datos desde una API REST con un estado de carga (skeleton), un mensaje de error con botón de reintentar, un estado vacío cuando no hay resultados y caché para no pedir lo mismo dos veces; con la URL base en una variable de entorno y todas las llamadas juntas en un solo archivo de servicios",
+    libs: {
+      react: "TanStack Query",
+      next: "TanStack Query (o fetch en Server Components para datos que no cambian)",
+      vue: "TanStack Vue Query",
+      angular: "HttpClient con resource() o httpResource()",
+      otros: "fetch con async/await y estados propios",
+    },
+  },
+  {
+    id: "mock",
+    nombre: "Datos de prueba",
+    descripcion: "Simula el backend para armar el front antes de tener la API",
+    icono: FlaskConical,
+    pedido:
+      "datos de prueba realistas (nombres, DNI, direcciones y barrios de Catamarca) servidos por una API simulada que responda como la real, con demoras y algún error de ejemplo, fácil de apagar con una variable de entorno cuando el backend esté listo",
+    libs: { otros: "MSW (Mock Service Worker) + @faker-js/faker con locale es" },
+  },
+  {
+    id: "pasos",
+    nombre: "Trámite por pasos",
+    descripcion: "Divide un formulario largo en etapas con barra de progreso",
+    icono: ListOrdered,
+    pedido:
+      "un trámite dividido en pasos (por ejemplo: datos personales → domicilio → documentación → confirmar), con barra de progreso, botones de anterior y siguiente, validación al pasar de paso, un resumen final para revisar antes de enviar y una pantalla de éxito con número de trámite",
+    libs: {
+      react: "React Hook Form + Zod, con un esquema por paso",
+      next: "React Hook Form + Zod, con un esquema por paso",
+      vue: "VeeValidate + Zod, con un esquema por paso",
+      angular: "MatStepper de Angular Material con Reactive Forms",
+      otros: "secciones que se muestran de a una con validación nativa en JS",
+    },
   },
 ];
 
