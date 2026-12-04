@@ -33,11 +33,11 @@ type Abiertas = Record<SeccionId, boolean>;
 const CAJA =
   "flex flex-col gap-0.5 rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-white/10 dark:bg-white/5";
 
-// Proyectos arranca siempre plegado (es una lista larga); el resto, abierto.
+// Proyectos y Tecnologías arrancan siempre plegados (solo se abren con click); Caja, abierta.
 const ABIERTAS_INICIALES: Abiertas = {
   caja: true,
   proyectos: false,
-  tecnologias: true,
+  tecnologias: false,
 };
 
 // Caja de herramientas: lo que se usa para armar una página (y Crear +)
@@ -102,11 +102,6 @@ export function Sidebar() {
   const [rutaPrevia, setRutaPrevia] = useState(pathname);
   if (pathname !== rutaPrevia) {
     setRutaPrevia(pathname);
-    const enTecnologias =
-      pathname.startsWith("/tecnologias/") || pathname.startsWith("/testing/");
-    if (enTecnologias && !abiertas.tecnologias) {
-      setAbiertas({ ...abiertas, tecnologias: true });
-    }
     if (RUTAS_CAJA.includes(pathname) && !abiertas.caja) {
       setAbiertas({ ...abiertas, caja: true });
     }
