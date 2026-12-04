@@ -81,7 +81,8 @@ export function CrearPage() {
   const piezas = piezasDe(pedido);
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    // overflow-clip (y no hidden) para no romper el sticky de "Tu página"
+    <div className="relative min-h-screen overflow-clip">
       <FondoFoto />
 
       <div className="relative mx-auto max-w-full px-4 pt-20 pb-28 sm:px-8 lg:pb-16">
@@ -208,13 +209,13 @@ function BotonLimpiar() {
       >
         <Trash2 size={15} /> {limpiar.armado ? "¿Seguro? Tocá de nuevo" : "Limpiar todo"}
       </button>
-      <span className="text-xs text-sobre-fondo-suave">
+      {/* <span className="text-xs text-sobre-fondo-suave">
         {vacio
           ? "Todavía no elegiste nada."
           : limpiar.armado
             ? "Se borra todo lo elegido. No se puede deshacer."
             : "Lo que elegís queda guardado en este navegador."}
-      </span>
+      </span> */}
     </div>
   );
 }
@@ -913,8 +914,12 @@ function Carrito() {
   ];
 
   return (
-    <aside id="tu-pagina" className="flex flex-col gap-4 lg:sticky lg:top-6">
-      <div className="rounded-2xl border border-borde bg-superficie p-4 shadow-2xl">
+    // Sigue al scroll en escritorio; si es más alta que la pantalla, scrollea por dentro
+    <aside
+      id="tu-pagina"
+      className="flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:pb-4 lg:[scrollbar-width:thin]"
+    >
+      <div className="rounded-2xl border border-borde bg-superficie p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-black uppercase tracking-wider text-texto">Tu página</h2>
           <span className="rounded-full bg-hover px-2 py-0.5 text-xs font-bold text-texto-suave">{elegidas} / {TOTAL_PARTES}</span>
@@ -1096,10 +1101,10 @@ function Carrito() {
         )}
       </div>
 
-      <p className="rounded-2xl border border-sobre-fondo-borde bg-panel-foto p-4 text-xs leading-relaxed text-texto-suave">
+      {/* <p className="rounded-2xl border border-sobre-fondo-borde bg-panel-foto p-4 text-xs leading-relaxed text-texto-suave">
         Lo que elegís queda guardado en este navegador, así podés ir a ver Paletas o Layouts y seguir después. Lo que no
         elijas, la IA lo decide a su criterio.
-      </p>
+      </p> */}
     </aside>
   );
 }
