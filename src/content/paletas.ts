@@ -1,4 +1,4 @@
-// PALETAS DE REFERENCIA PARA LA SECCION CAJA DE HERRAMIENTAS
+// PALETAS DE REFERENCIA (página /paletas y Crear +)
 
 export interface Color {
   nombre: string;

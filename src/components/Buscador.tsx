@@ -13,10 +13,13 @@ import { cursosTesting } from "../content/testing";
 
 // Secciones de componentes que también aparecen en la búsqueda
 const secciones = [
-  { titulo: "Footers", url: "/footers", detalle: "Componentes" },
-  { titulo: "Navbars", url: "/navbars", detalle: "Componentes" },
-  { titulo: "Sidebars", url: "/sidebars", detalle: "Componentes" },
-  { titulo: "Homes", url: "/homes", detalle: "Componentes" },
+  { titulo: "Crear tu página", url: "/crear", detalle: "Armá paleta, layout y rutas y copiá el prompt" },
+  { titulo: "Paletas", url: "/paletas", detalle: "Caja de herramientas · colores para tu página" },
+  { titulo: "Recursos", url: "/recursos", detalle: "Caja de herramientas · fuentes, íconos, ilustraciones, fondos" },
+  { titulo: "Layouts", url: "/layouts", detalle: "Caja de herramientas · esqueletos de Home y páginas" },
+  { titulo: "Footers", url: "/footers", detalle: "Caja de herramientas" },
+  { titulo: "Navbars", url: "/navbars", detalle: "Caja de herramientas" },
+  { titulo: "Sidebars", url: "/sidebars", detalle: "Caja de herramientas" },
   { titulo: "Kit UI", url: "/ui", detalle: "Botones, formularios, alertas y más" },
   { titulo: "Tecnologías", url: "/tecnologias", detalle: "Guías y herramientas" },
 ];

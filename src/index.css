@@ -120,3 +120,79 @@ body {
   background-color: var(--fondo);
   color: var(--texto);
 }
+
+/*
+  ESQUELETOS (Crear +, Layouts, Navbars, Sidebars, Footers)
+  Miniaturas de páginas hechas con bloques. Todo se mide en "em" y el em
+  vale el 1% del ancho del marco (1cqw), así se ven igual en cualquier tamaño.
+  Los colores salen de 3 variables que pisa la paleta elegida:
+  --sk-f0 (fondo), --sk-t0 (texto) y --sk-a (acento).
+*/
+@layer components {
+  .sk-marco {
+    container-type: inline-size;
+    --sk-f0: var(--superficie);
+    --sk-t0: var(--texto);
+    --sk-a: var(--marca);
+  }
+  .sk {
+    --sk-f: var(--sk-f0);
+    --sk-t: var(--sk-t0);
+    font-size: 1cqw;
+    background: var(--sk-f);
+  }
+  /* Bloque invertido: fondo con el color del texto (footers oscuros, heros) */
+  .sk-d {
+    --sk-f: var(--sk-t0);
+    --sk-t: var(--sk-f0);
+    background: var(--sk-f);
+  }
+  .sk-b { background: color-mix(in srgb, var(--sk-t) 20%, transparent); border-radius: 0.4em; }
+  .sk-x { background: color-mix(in srgb, var(--sk-t) 72%, transparent); border-radius: 0.4em; }
+  .sk-s { background: color-mix(in srgb, var(--sk-t) 6%, transparent); border-radius: 0.8em; }
+  .sk-l { border-color: color-mix(in srgb, var(--sk-t) 14%, transparent); }
+  .sk-a { background: var(--sk-a); border-radius: 0.4em; }
+  .sk-i {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--sk-t) 22%, transparent),
+      color-mix(in srgb, var(--sk-t) 8%, transparent)
+    );
+    border-radius: 0.8em;
+  }
+}
+
+/* Animaciones de las mini vistas de /recursos (se apagan con reduce motion) */
+@keyframes brillo-correr {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes check-dibujar {
+  0%,
+  15% {
+    stroke-dashoffset: 60;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .anim-brillo {
+    background-size: 200% 100%;
+    animation: brillo-correr 2.8s linear infinite;
+  }
+  .anim-check {
+    stroke-dasharray: 60;
+    animation: check-dibujar 2.6s ease-out infinite;
+  }
+  .anim-giro {
+    animation: giro 3s linear infinite;
+  }
+}

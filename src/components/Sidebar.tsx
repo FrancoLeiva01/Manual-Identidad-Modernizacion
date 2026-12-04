@@ -8,24 +8,78 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   ChevronDown,
   ChevronRight,
-  FolderKanban,
+  // FolderKanban, (vuelve cuando se descomente la sección Proyectos)
+  LayoutTemplate,
   Menu,
+  Palette,
+  PanelBottom,
+  PanelLeft,
+  PanelTop,
+  Plus,
+  Shapes,
   PanelLeftClose,
   PanelLeftOpen,
   X,
 } from "lucide-react";
-import { proyectos } from "../content/proyectos";
+// import { proyectos } from "../content/proyectos";
 import { categorias, tecnologias } from "../content/tecnologias";
 import { cursosTesting } from "../content/testing";
+import { usePedido } from "../context/pedido";
+import { TOTAL_PARTES } from "../content/pedido";
 
-type SeccionId = "proyectos" | "tecnologias";
+type SeccionId = "caja" | "proyectos" | "tecnologias";
 type Abiertas = Record<SeccionId, boolean>;
 
 const CAJA =
   "flex flex-col gap-0.5 rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-white/10 dark:bg-white/5";
 
-// Proyectos arranca siempre plegado (es una lista larga); Tecnologías, abierto.
-const ABIERTAS_INICIALES: Abiertas = { proyectos: false, tecnologias: true };
+// Proyectos arranca siempre plegado (es una lista larga); el resto, abierto.
+const ABIERTAS_INICIALES: Abiertas = {
+  caja: true,
+  proyectos: false,
+  tecnologias: true,
+};
+
+// Caja de herramientas: lo que se usa para armar una página (y Crear +)
+const CAJA_HERRAMIENTAS = [
+  {
+    grupo: "Diseño",
+    items: [
+      { to: "/paletas", nombre: "Paletas", icono: Palette, color: "#f97316" },
+      {
+        to: "/recursos",
+        nombre: "Recursos",
+        icono: Shapes,
+        color: "#0891b2",
+      },
+      {
+        to: "/layouts",
+        nombre: "Layouts",
+        icono: LayoutTemplate,
+        color: "#10b981",
+      },
+    ],
+  },
+  {
+    grupo: "Estructura",
+    items: [
+      { to: "/navbars", nombre: "Navbars", icono: PanelTop, color: "#0ea5e9" },
+      {
+        to: "/sidebars",
+        nombre: "Sidebars",
+        icono: PanelLeft,
+        color: "#a855f7",
+      },
+      {
+        to: "/footers",
+        nombre: "Footers",
+        icono: PanelBottom,
+        color: "#ea580c",
+      },
+    ],
+  },
+];
+const RUTAS_CAJA = CAJA_HERRAMIENTAS.flatMap((g) => g.items.map((i) => i.to));
 
 // Cambiá estas rutas por los logos que correspondan
 const LOGO_CLARO = "/-Isologotipo_Catamarca Capital.png";
@@ -39,6 +93,7 @@ export function Sidebar() {
 
   const [abiertas, setAbiertas] = useState<Abiertas>(ABIERTAS_INICIALES);
   const { pathname } = useLocation();
+  const { elegidas } = usePedido();
 
   function alternar(id: SeccionId) {
     setAbiertas((a) => ({ ...a, [id]: !a[id] }));
@@ -51,6 +106,9 @@ export function Sidebar() {
       pathname.startsWith("/tecnologias/") || pathname.startsWith("/testing/");
     if (enTecnologias && !abiertas.tecnologias) {
       setAbiertas({ ...abiertas, tecnologias: true });
+    }
+    if (RUTAS_CAJA.includes(pathname) && !abiertas.caja) {
+      setAbiertas({ ...abiertas, caja: true });
     }
   }
 
@@ -142,7 +200,40 @@ export function Sidebar() {
           {/* DIVIDER (siempre visible) */}
           <hr className="mx-5 mb-3 -mt-4 border-slate-300 dark:border-white/30" />
 
-          {/* NAV: secciones plegables (Proyectos / Tecnologías) */}
+          {/* CREAR +: arma tu página y te da el prompt */}
+          <div className="mb-4 px-3">
+            <NavLink
+              to="/crear"
+              onClick={cerrar}
+              title="Crear tu página"
+              className={({ isActive }) =>
+                "group relative flex items-center gap-2 rounded-xl bg-marca font-black uppercase tracking-wide text-white no-underline shadow-lg shadow-marca/30 transition-all hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 " +
+                (mini ? "justify-center py-3 " : "px-4 py-3 text-sm ") +
+                (isActive
+                  ? "ring-2 ring-texto ring-offset-2 ring-offset-transparent"
+                  : "")
+              }
+            >
+              <Plus
+                size={mini ? 22 : 18}
+                strokeWidth={3}
+                className="transition-transform duration-300 group-hover:rotate-90"
+              />
+              {!mini && <span className="flex-1">Crear</span>}
+              {elegidas > 0 &&
+                (mini ? (
+                  <span className="absolute -top-1.5 -right-1.5 grid h-5 w-5 place-items-center rounded-full bg-texto text-[10px] font-bold text-superficie">
+                    {elegidas}
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-white/25 px-2 py-0.5 text-[11px] font-bold normal-case tracking-normal">
+                    {elegidas}/{TOTAL_PARTES}
+                  </span>
+                ))}
+            </NavLink>
+          </div>
+
+          {/* NAV: secciones plegables (Caja / Proyectos / Tecnologías) */}
           <nav
             className={
               "flex flex-1 flex-col overflow-y-auto px-3 pb-2 " +
@@ -150,6 +241,42 @@ export function Sidebar() {
             }
           >
             <Seccion
+              titulo="Caja de herramientas"
+              cantidad={RUTAS_CAJA.length}
+              abierta={abiertas.caja}
+              onToggle={() => alternar("caja")}
+              mini={mini}
+            >
+              {CAJA_HERRAMIENTAS.map((g) => (
+                <div
+                  key={g.grupo}
+                  className={mini ? "flex flex-col gap-1" : "mt-1 first:mt-0"}
+                >
+                  {!mini && (
+                    <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-wider text-texto-suave">
+                      {g.grupo}
+                    </p>
+                  )}
+                  <div className={mini ? "contents" : CAJA}>
+                    {g.items.map((it) => (
+                      <ItemNav
+                        key={it.to}
+                        to={it.to}
+                        icono={it.icono}
+                        color={it.color}
+                        nombre={it.nombre}
+                        title={it.nombre}
+                        mini={mini}
+                        compacto
+                        onClick={cerrar}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </Seccion>
+
+            {/* <Seccion
               titulo="Proyectos"
               cantidad={proyectos.length}
               abierta={abiertas.proyectos}
@@ -177,7 +304,7 @@ export function Sidebar() {
                   />
                 ))}
               </div>
-            </Seccion>
+            </Seccion> */}
 
             <Seccion
               titulo="Tecnologías"

@@ -21,7 +21,8 @@ Stack: React 19 + TypeScript + Vite, Tailwind CSS v4, `react-router-dom`, `lucid
 | --- | --- | --- |
 | **Home** | `/` | Presentación, **Fundamentos** de la marca (colores oficiales, tipografía, reglas del logo) y el carrusel del equipo |
 | **Proyectos** | `/expediente/:id` | La ficha de cada proyecto: descripción, stack, componentes, capturas, links y el equipo con sus caricaturas |
-| **Layouts** | `/footers`, `/navbars`, `/sidebars`, `/homes` | Código de layouts reutilizables para copiar |
+| **Crear +** | `/crear` | Armás tu página como un carrito (paleta, Home, navbar, sidebar, footer, rutas extra y stack) y copiás un solo prompt para la IA. Lo elegido queda guardado en el navegador |
+| **Caja de herramientas** | `/paletas`, `/recursos`, `/layouts`, `/navbars`, `/sidebars`, `/footers` | Paletas, páginas de fuentes/íconos/fondos, esqueletos de páginas y código de layouts para copiar. Todo se puede sumar a Crear + |
 | **Kit UI** | `/ui` | Botones, formularios, tablas, alertas, modal, etc., con vista previa en vivo y descarga en zip |
 | **Tecnologías** | `/tecnologias` | Guías con cuándo usar cada cosa, paso a paso, código y prompts para la IA |
 | **Testing** | `/testing/:id` | Teoría de testing y QA |
@@ -35,9 +36,13 @@ Todo se encuentra con el **buscador** de arriba (`Ctrl + K`). El sidebar se pued
 | `src/content/proyectos.ts` | La ficha de cada proyecto y su equipo |
 | `src/content/tecnologias.ts` | Las guías de la sección Tecnologías (y sus categorías) |
 | `src/content/paletas.ts` | Las paletas de la Caja de herramientas |
+| `src/content/recursos.ts` | Las páginas recomendadas y los pasos de /recursos y /paletas |
+| `src/content/esqueletos.ts` | Los esqueletos (homes, navbars, sidebars, footers, menús de celular, páginas y pantallas mobile) con el texto que va al prompt |
+| `src/content/pedido.ts` | Opciones de stack de Crear + y el armado del prompt final |
+| `src/components/esqueletos/` | Las miniaturas de los esqueletos y el marco que las compone |
 | `src/content/testing.ts` | Los cursos de la sección Testing |
 | `src/components/home/` | Hero, Fundamentos, carrusel del equipo y foto de fondo del Home |
-| `src/components/tecnologias/` | Los bloques interactivos de las guías (demo de Motion, conversor JSON, paletas, ejemplos) |
+| `src/components/tecnologias/` | Los bloques interactivos de las guías (demo de Motion, conversor JSON, paletas, ejemplos, paso a paso) |
 | `src/snippets/` | Código de los layouts (footers, navbars, sidebars, homes) |
 | `src/ui/` | **Kit UI** para copiar a otros proyectos |
 | `public/` | Logos, caricaturas, capturas de proyectos y de paletas |
@@ -123,13 +128,13 @@ En los textos de los pasos: línea en blanco = párrafo nuevo, líneas que empie
 
 ### Caja de herramientas y paletas
 
-La guía **Caja de herramientas** (`/tecnologias/recursos-diseno`) es el punto de partida para darle identidad propia a un sitio público o personal:
+La **Caja de herramientas** del sidebar es el punto de partida para darle identidad propia a un sitio público o personal. Las paletas están en `/paletas` y las páginas recomendadas en `/recursos`:
 
 - **Paletas que funcionan**: paletas de tres colores (regla 60 · 30 · 10: fondo, texto y acento) sacadas de diseños de referencia, con una vista previa pintada y la captura original. La primera es la identidad oficial **Muni Catamarca Capital**.
   - Tocá un color para copiar su hex.
   - **Copiar concepto** copia colores, vibra, estilo y reglas en un texto listo para pegarle a la IA.
 - **Páginas recomendadas**: colores (Coolors, UI Colors), tipografías (Google Fonts, Fontshare), íconos e ilustraciones (Lucide, unDraw, Storyset), fondos (Haikei, fffuel), componentes (Uiverse, shadcn/ui, Magic UI) e imágenes (Squoosh, Unsplash, LottieFiles).
-- **Paso a paso**: elegir una paleta, pasarle el concepto a la IA, buscar la tipografía en Google Fonts o Fontshare, y adaptar íconos, fondos, fotos y componentes a esos colores.
+- **Paso a paso** (repartido entre /paletas y /recursos): elegir una paleta, pasarle el concepto a la IA, buscar la tipografía en Google Fonts o Fontshare, y adaptar íconos, fondos, fotos y componentes a esos colores.
 
 Los sistemas internos no cambian de paleta: usan los colores del manual.
 

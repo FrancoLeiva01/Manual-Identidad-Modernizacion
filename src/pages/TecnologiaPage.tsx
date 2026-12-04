@@ -3,8 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, ExternalLink, Sparkles, X } from "lucide-react";
 import { FondoFoto } from "../components/home/fondoFoto";
 import { SeccionLayout } from "../components/seccionLayout";
-import { CodeBlockColapsable } from "../components/proyectoPage/codeBlockColapsable";
-import { PromptIA } from "../components/tecnologias/PromptIA";
+import { GrupoHerramientas } from "../components/tecnologias/GrupoHerramientas";
+import { ListaPasos } from "../components/tecnologias/ListaPasos";
 import { TextoRico } from "../components/tecnologias/TextoRico";
 import { IconoTec, NivelBadge, TituloBloque } from "../components/tecnologias/piezas";
 import { varColor } from "../components/tecnologias/color";
@@ -14,7 +14,6 @@ import { categorias, tecnologias, type Tecnologia } from "../content/tecnologias
 const demos = {
   motion: lazy(() => import("../components/tecnologias/DemoMotion").then((m) => ({ default: m.DemoMotion }))),
   json: lazy(() => import("../components/tecnologias/ConversorJson").then((m) => ({ default: m.ConversorJson }))),
-  paletas: lazy(() => import("../components/tecnologias/Paletas").then((m) => ({ default: m.Paletas }))),
 };
 
 const ejemplos = {
@@ -26,7 +25,6 @@ const ejemplos = {
 const titulosDemo: Record<NonNullable<Tecnologia["demo"]>, string> = {
   motion: "Probalo acá",
   json: "Conversor a JSON",
-  paletas: "Paletas que funcionan para tu próxima página",
 };
 
 export function TecnologiaPage() {
@@ -130,66 +128,13 @@ export function TecnologiaPage() {
 
             {/* ═══ HERRAMIENTAS ═══ */}
             {tec.herramientas?.map((g) => (
-              <section key={g.grupo}>
-                <TituloBloque>{g.grupo}</TituloBloque>
-                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                  {g.items.map((h) => (
-                    <a
-                      key={h.url}
-                      href={h.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex gap-3 rounded-xl border border-borde bg-superficie p-4 no-underline shadow-md transition-all hover:-translate-y-0.5 hover:border-(--tec) hover:shadow-xl"
-                    >
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-(--tec)/15 text-lg font-black text-(--tec)">
-                        {h.nombre[0]}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="flex items-center gap-1.5 font-semibold text-texto">
-                          {h.nombre}
-                          <ExternalLink size={13} className="text-texto-suave opacity-0 transition-opacity group-hover:opacity-100" />
-                        </span>
-                        <span className="mt-0.5 block text-sm leading-snug text-texto-suave">{h.descripcion}</span>
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </section>
+              <GrupoHerramientas key={g.grupo} grupo={g.grupo} items={g.items} />
             ))}
 
             {/* ═══ PASO A PASO ═══ */}
             <section>
               <TituloBloque>Paso a paso</TituloBloque>
-              <ol className="relative m-0 list-none space-y-6 p-0">
-                {/* Línea vertical que une los pasos */}
-                <span
-                  aria-hidden="true"
-                  className="absolute top-2 bottom-2 left-[19px] w-0.5 bg-linear-to-b from-(--tec) via-white/30 to-transparent"
-                />
-                {tec.pasos.map((p, i) => (
-                  <li key={p.titulo} id={`paso-${i + 1}`} className="relative flex scroll-mt-24 gap-4">
-                    <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-(--tec) bg-slate-900 text-sm font-black text-white shadow-lg">
-                      {i + 1}
-                    </span>
-                    <div className="min-w-0 flex-1 rounded-2xl border border-borde bg-superficie p-5 shadow-lg sm:p-6">
-                      <h3 className="text-lg font-bold text-texto sm:text-xl">{p.titulo}</h3>
-                      <TextoRico texto={p.texto} className="mt-2 text-[15px] text-texto-suave" />
-                      {p.codigo && (
-                        <div className="mt-4 flex flex-col gap-3">
-                          {p.codigo.map((c, j) => (
-                            <CodeBlockColapsable key={j} codigo={c.contenido} lenguaje={c.lenguaje} />
-                          ))}
-                        </div>
-                      )}
-                      {p.prompt && (
-                        <div className="mt-4">
-                          <PromptIA prompt={p.prompt} />
-                        </div>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <ListaPasos pasos={tec.pasos} />
             </section>
 
             {/* ═══ ANTERIOR / SIGUIENTE ═══ */}

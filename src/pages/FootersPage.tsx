@@ -1,3 +1,6 @@
+import { Galeria } from "../components/esqueletos/Galeria";
+import { TituloBloque } from "../components/tecnologias/piezas";
+import { footers } from "../content/esqueletos";
 import { CodeBlockColapsable } from "../components/proyectoPage/codeBlockColapsable";
 import { SeccionLayout, Subtitulo } from "../components/seccionLayout";
 import footerSimpleCode from "../snippets/footers/footerSimple.tsx.txt?raw";
@@ -12,6 +15,14 @@ export function Footers() {
       descripcion="Footers listos para reutilizar. Copiá el código y pegalo en tu proyecto."
     >
       <div className="flex flex-col gap-2">
+        <TituloBloque>Esqueletos para tu página</TituloBloque>
+        <p className="-mt-2 mb-2 text-base text-sobre-fondo-suave sm:text-lg">
+          Tocá "Usar en mi página" en el que quieras y queda guardado en Crear +. Si tu página no lleva footer, lo marcás ahí.
+        </p>
+        <Galeria lista={footers} destino="footer" />
+        <div className="mt-14">
+          <TituloBloque>Con código listo (No son los de arriba)</TituloBloque>
+        </div>
         {/* ================= SIMPLE ================= */}
         <Subtitulo>El Basicon</Subtitulo>
         <p className="text-slate-600 dark:text-slate-200 leading-relaxed text-base sm:text-xl my-1">

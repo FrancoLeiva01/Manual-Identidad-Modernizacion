@@ -9,39 +9,22 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FondoFoto } from "../components/home/fondoFoto";
-import { CarruselEquipo, type FotoEquipo } from "../components/home/carruselEquipo";
+import {
+  CarruselEquipo,
+  type FotoEquipo,
+} from "../components/home/carruselEquipo";
 import { Fundamentos } from "../components/home/fundamentos";
 
 // ─── Contenido editable ────────────────────────────────────────────────
 const DROPBOX_URL =
   "https://www.dropbox.com/scl/fo/jxgxahxmnxe0pgfzdiu1o/AL2cezHEpEZ6bl2EI5LvFac?rlkey=e2y64t8mfpiugyi65rl3zhom6&e=3&st=m2u1esg7&dl=0";
 
-const secciones = [
-  {
-    titulo: "Footers",
-    url: "/footers",
-    img: "/cardsHome/footers.png",
-    tinte: "bg-orange-600/55 group-hover:bg-orange-600/40",
-  },
-  {
-    titulo: "Navbars",
-    url: "/navbars",
-    img: "/cardsHome/navbars.png",
-    tinte: "bg-sky-600/55 group-hover:bg-sky-600/40",
-  },
-  {
-    titulo: "Sidebars",
-    url: "/sidebars",
-    img: "/cardsHome/sidebars.avif",
-    tinte: "bg-purple-600/55 group-hover:bg-purple-600/40",
-  },
-  {
-    titulo: "Homes",
-    url: "/homes",
-    img: "/cardsHome/homes.jpg",
-    tinte: "bg-emerald-600/55 group-hover:bg-emerald-600/40",
-  },
-];
+interface Seccion {
+  titulo: string;
+  url: string;
+  img: string;
+  tinte: string;
+}
 
 const guias = [
   {
@@ -103,8 +86,6 @@ const skills: Seccion = {
 };
 // ───────────────────────────────────────────────────────────────────────
 
-type Seccion = (typeof secciones)[number];
-
 function TarjetaSeccion({ seccion: s }: { seccion: Seccion }) {
   return (
     <Link
@@ -164,16 +145,11 @@ export function Home() {
 
         {/* INFO */}
         <section className="mt-8 grid gap-8 md:mt-10 xl:grid-cols-[1fr_320px] border border-sobre-fondo-borde rounded-xl bg-panel-vidrio p-5 sm:p-8 md:p-12">
-          {/* 4 secciones de componentes */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            {secciones.map((s) => (
-              <TarjetaSeccion key={s.titulo} seccion={s} />
-            ))}
-
-            {/* Kit UI: ocupa todo el ancho debajo de las 4 */}
+          {/* Kit UI (paletas, layouts, navbars, etc. están en la Caja de herramientas del sidebar) */}
+          <div className="flex flex-col">
             <Link
               to="/ui"
-              className="group relative flex items-center gap-4 overflow-hidden rounded-xl p-5 shadow-md focus-visible:outline-2 focus-visible:outline-white sm:col-span-2"
+              className="group relative flex min-h-56 flex-1 items-end gap-4 overflow-hidden rounded-xl p-6 shadow-md focus-visible:outline-2 focus-visible:outline-white sm:p-8"
             >
               {/* Imagen de fondo */}
               <img
@@ -183,16 +159,17 @@ export function Home() {
                 className="absolute inset-0 h-full w-full scale-110 object-cover transition-transform duration-500 group-hover:scale-125"
               />
               {/* Tinte de color */}
-              <div className="absolute inset-0 bg-slate-100/20 transition-colors duration-300" />
+              <div className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-950/30 to-slate-100/10" />
               <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#45B5DB]">
                 <Component size={26} />
               </div>
               <div className="relative min-w-0 flex-1">
-                <span className="block text-2xl font-extrabold uppercase tracking-wide text-white drop-shadow-md">
+                <span className="block text-3xl font-extrabold uppercase tracking-wide text-white drop-shadow-md sm:text-4xl">
                   Kit UI
                 </span>
                 <span className="block text-sm text-white/90 drop-shadow-md">
-                  Botones, formularios, tablas y alertas para descargar y usar.
+                  Botones, formularios, tablas y alertas para descargar y usar
+                  (Basicos para la municipalidad).
                 </span>
               </div>
               <ArrowRight

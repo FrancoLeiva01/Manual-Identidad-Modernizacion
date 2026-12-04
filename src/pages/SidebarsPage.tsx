@@ -1,3 +1,6 @@
+import { Galeria } from "../components/esqueletos/Galeria";
+import { TituloBloque } from "../components/tecnologias/piezas";
+import { sidebars } from "../content/esqueletos";
 import { CodeBlockColapsable } from "../components/proyectoPage/codeBlockColapsable";
 import { SeccionLayout, Subtitulo } from "../components/seccionLayout";
 import sidebarBasicoCode from "../snippets/sidebars/sidebarBasico.tsx.txt?raw";
@@ -11,6 +14,14 @@ export function Sidebars() {
       descripcion="Sidebars flotantes y con bordes redondeados, listos para reutilizar. Copiá el código y pegalo en tu proyecto."
     >
       <div className="flex flex-col gap-2">
+        <TituloBloque>Esqueletos para tu página</TituloBloque>
+        <p className="-mt-2 mb-2 text-base text-sobre-fondo-suave sm:text-lg">
+          Tocá "Usar en mi página" en el que quieras y queda guardado en Crear +. Si tu página no lleva sidebar, lo marcás ahí.
+        </p>
+        <Galeria lista={sidebars} destino="sidebar" />
+        <div className="mt-14">
+          <TituloBloque>Con código listo (No son los de arriba)</TituloBloque>
+        </div>
         {/* ================= BASICO ================= */}
         <Subtitulo>El Basicon</Subtitulo>
         <p className="text-slate-600 dark:text-slate-200 leading-relaxed text-base sm:text-xl my-1">

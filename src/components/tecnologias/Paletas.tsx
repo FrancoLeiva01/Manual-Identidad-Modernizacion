@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Check, Sparkles } from "lucide-react";
+import { Check, Plus, Sparkles } from "lucide-react";
+import { usePedido } from "../../context/pedido";
 import { conceptoPaleta, paletas, type Color, type Paleta } from "../../content/paletas";
 
 const CONCEPTO = "concepto";
@@ -18,7 +19,7 @@ function Muestra({ color, rol, onCopiar, copiado }: { color: Color; rol: string;
       onClick={onCopiar}
       title={`Copiar ${color.hex}`}
       style={{ backgroundColor: color.hex, color: textoSobre(color.hex) }}
-      className="flex min-w-0 flex-1 flex-col justify-end rounded-lg p-2.5 text-left ring-1 ring-inset ring-black/10 transition-transform hover:-translate-y-0.5 cursor-pointer"
+      className="flex min-w-0 flex-1 flex-col justify-end rounded-lg p-2 text-left ring-1 ring-inset ring-black/10 transition-transform hover:-translate-y-0.5 cursor-pointer"
     >
       <span className="text-[10px] uppercase tracking-wider opacity-70">{rol}</span>
       <span className="text-xs leading-tight font-bold">{color.nombre}</span>
@@ -31,6 +32,8 @@ function Muestra({ color, rol, onCopiar, copiado }: { color: Color; rol: string;
 
 function TarjetaPaleta({ p }: { p: Paleta }) {
   const [copiado, setCopiado] = useState<string | null>(null);
+  const { pedido, alternar } = usePedido();
+  const elegida = pedido.paleta === p.nombre;
 
   async function copiar(clave: string) {
     try {
@@ -45,7 +48,12 @@ function TarjetaPaleta({ p }: { p: Paleta }) {
   if (p.acento2) muestras.push(["Acento 2", p.acento2]);
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-borde bg-superficie shadow-lg">
+    <div
+      className={
+        "flex flex-col overflow-hidden rounded-2xl border bg-superficie shadow-lg " +
+        (elegida ? "border-marca ring-2 ring-marca" : "border-borde")
+      }
+    >
       {/* Captura de referencia: de dónde salió la paleta. Click la abre entera.
           Sin captura (la paleta de la Muni), se muestra el isologotipo. */}
       {p.imagen ? (
@@ -54,7 +62,7 @@ function TarjetaPaleta({ p }: { p: Paleta }) {
           target="_blank"
           rel="noreferrer"
           title="Ver la referencia completa"
-          className="group relative block aspect-16/10 overflow-hidden bg-black"
+          className="group relative block aspect-16/9 overflow-hidden bg-black"
         >
           <img
             src={p.imagen}
@@ -67,7 +75,7 @@ function TarjetaPaleta({ p }: { p: Paleta }) {
           </span>
         </a>
       ) : (
-        <div className="relative flex aspect-16/10 items-center justify-center bg-[#0B2454]">
+        <div className="relative flex aspect-16/9 items-center justify-center bg-[#0B2454]">
           <img src={LOGO_BLANCO} alt="Isologotipo de Catamarca Capital" className="h-14 w-auto object-contain sm:h-16" />
           <span className="absolute top-2 left-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white animate-pulse">
             Identidad oficial
@@ -77,16 +85,16 @@ function TarjetaPaleta({ p }: { p: Paleta }) {
       )}
 
       {/* Vista previa: mini hero pintado con la paleta (60 / 30 / 10) */}
-      <div style={{ backgroundColor: p.fondo.hex, color: p.texto.hex }} className="relative overflow-hidden p-5">
+      <div style={{ backgroundColor: p.fondo.hex, color: p.texto.hex }} className="relative overflow-hidden px-4 py-3.5">
         <span
           aria-hidden="true"
           style={{ backgroundColor: p.acento.hex }}
-          className="absolute -right-6 -bottom-6 h-20 w-20 rounded-full opacity-90"
+          className="absolute -right-5 -bottom-5 h-14 w-14 rounded-full opacity-90"
         />
         <p style={{ color: p.acento.hex }} className="text-[10px] font-bold uppercase tracking-[0.2em]">
           {p.nombre}
         </p>
-        <p className="mt-1 text-2xl leading-tight font-black tracking-tight">
+        <p className="mt-1 text-xl leading-tight font-black tracking-tight">
           {p.titulo[0]}{" "}
           {p.sinSerif ? (
             <span style={{ color: p.acento.hex }}>{p.titulo[1]}</span>
@@ -96,13 +104,13 @@ function TarjetaPaleta({ p }: { p: Paleta }) {
         </p>
         <span
           style={{ backgroundColor: p.acento.hex, color: textoSobre(p.acento.hex) }}
-          className="relative mt-4 inline-block rounded-full px-3.5 py-1.5 text-xs font-bold"
+          className="relative mt-3 inline-block rounded-full px-3 py-1 text-xs font-bold"
         >
           Empezar →
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
+      <div className="flex flex-1 flex-col gap-2.5 p-3">
         <div className="flex gap-2">
           {muestras.map(([rol, c]) => (
             <Muestra key={rol} rol={rol} color={c} copiado={copiado === c.hex} onCopiar={() => copiar(c.hex)} />
@@ -129,6 +137,20 @@ function TarjetaPaleta({ p }: { p: Paleta }) {
             <><Sparkles size={16} /> Copiar concepto</>
           )}
         </button>
+        <button
+          type="button"
+          onClick={() => alternar("paleta", p.nombre)}
+          className={
+            "flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-bold transition-all active:scale-[0.98] cursor-pointer " +
+            (elegida ? "bg-green-600 text-white hover:bg-green-700" : "bg-texto text-superficie hover:opacity-85")
+          }
+        >
+          {elegida ? (
+            <><Check size={16} /> En tu página · quitar</>
+          ) : (
+            <><Plus size={16} /> Usar en mi página</>
+          )}
+        </button>
       </div>
     </div>
   );
@@ -146,7 +168,7 @@ export function Paletas() {
           pegarle a tu IA.
         </p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {paletas.map((p) => (
           <TarjetaPaleta key={p.nombre} p={p} />
         ))}
