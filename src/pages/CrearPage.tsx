@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Ban, Check, ChevronDown, Copy, Plus, RotateCcw, Sparkles, Trash2 } from "lucide-react";
 import { FondoFoto } from "../components/home/fondoFoto";
@@ -37,6 +37,7 @@ import { MAX_RUTAS } from "../context/PedidoProvider";
 import { herramientas } from "../content/recursos";
 import { funcionalidades, libPara } from "../content/extras";
 import { vistasHerramientas } from "../components/tecnologias/mapaHerramientas";
+import { ModalGenerar } from "../components/crear/ModalGenerar";
 
 type ParteLayout = "navbar" | "sidebar" | "footer" | "menuMovil";
 
@@ -882,12 +883,26 @@ function useCopiar() {
   return { copiado, copiar };
 }
 
+// Copiar el prompt y abrir el modal que explica cómo generar el proyecto
+function useGenerar(pedido: Pedido, prompt: string) {
+  const { copiado, copiar } = useCopiar();
+  const [abierto, setAbierto] = useState(false);
+  const cerrar = useCallback(() => setAbierto(false), []);
+  const abrir = () => {
+    copiar(prompt);
+    setAbierto(true);
+  };
+  const modal = abierto && (
+    <ModalGenerar onCerrar={cerrar} pedido={pedido} prompt={prompt} copiado={copiado} onCopiar={() => copiar(prompt)} />
+  );
+  return { copiado, copiar, abrir, modal };
+}
+
 function Carrito() {
   const { pedido, elegidas, alternar, reiniciar } = usePedido();
   const [verPrompt, setVerPrompt] = useState(false);
   const [vista, setVista] = useState<string>("home");
   const limpiar = useDobleClick();
-  const { copiado, copiar } = useCopiar();
 
   const paleta = paletaDe(pedido);
   const piezas = piezasDe(pedido);
@@ -895,6 +910,7 @@ function Carrito() {
   const esqRuta = rutaVista ? buscarEsqueleto(todasLasPaginas, rutaVista.tipo) : undefined;
   const Cuerpo = rutaVista ? esqRuta?.Vista : piezas.Cuerpo;
   const prompt = generarPrompt(pedido);
+  const { copiado, copiar, abrir, modal } = useGenerar(pedido, prompt);
 
   const filas: { parte: "paleta" | "home" | ParteLayout; titulo: string; href: string; valor?: string }[] = [
     { parte: "paleta", titulo: "Paleta", href: "#crear-paleta", valor: paleta?.nombre },
@@ -1044,14 +1060,14 @@ function Carrito() {
 
         <button
           type="button"
-          onClick={() => copiar(prompt)}
+          onClick={abrir}
           className={
             "mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-black uppercase tracking-wide text-white shadow-lg transition-all active:scale-[0.98] cursor-pointer " +
             (copiado ? "bg-green-600" : "bg-marca hover:brightness-110")
           }
         >
           {copiado ? <Check size={17} /> : <Sparkles size={17} />}
-          {copiado ? "¡Copiado! Pegalo en tu IA" : "Copiar prompt"}
+          {copiado ? "¡Copiado!" : "Copiar prompt"}
         </button>
 
         <div className="mt-2 flex items-center justify-between">
@@ -1100,6 +1116,7 @@ function Carrito() {
           </div>
         )}
       </div>
+      {modal}
 
       {/* <p className="rounded-2xl border border-sobre-fondo-borde bg-panel-foto p-4 text-xs leading-relaxed text-texto-suave">
         Lo que elegís queda guardado en este navegador, así podés ir a ver Paletas o Layouts y seguir después. Lo que no
@@ -1111,7 +1128,7 @@ function Carrito() {
 
 function BarraCelular({ elegidas, hayPreview }: { elegidas: number; hayPreview: boolean }) {
   const { pedido } = usePedido();
-  const { copiado, copiar } = useCopiar();
+  const { copiado, abrir, modal } = useGenerar(pedido, generarPrompt(pedido));
   return (
     <div className="fixed inset-x-3 bottom-3 z-20 flex items-center gap-3 rounded-2xl bg-slate-900/95 p-2.5 pl-4 text-white shadow-2xl backdrop-blur lg:hidden">
       <a href="#tu-pagina" className="min-w-0 flex-1 text-white no-underline">
@@ -1122,7 +1139,7 @@ function BarraCelular({ elegidas, hayPreview }: { elegidas: number; hayPreview: 
       </a>
       <button
         type="button"
-        onClick={() => copiar(generarPrompt(pedido))}
+        onClick={abrir}
         className={
           "inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors cursor-pointer " +
           (copiado ? "bg-green-600" : "bg-marca")
@@ -1131,6 +1148,7 @@ function BarraCelular({ elegidas, hayPreview }: { elegidas: number; hayPreview: 
         {copiado ? <Check size={15} /> : <Sparkles size={15} />}
         {copiado ? "Copiado" : "Copiar prompt"}
       </button>
+      {modal}
     </div>
   );
 }
