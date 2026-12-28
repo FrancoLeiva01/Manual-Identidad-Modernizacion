@@ -1,6 +1,16 @@
 import type { ComponentType, CSSProperties } from "react";
 import type { Paleta } from "../../content/paletas";
 
+function BarraNavegador() {
+  return (
+    <div className="relative z-10 flex h-5 items-center gap-1 bg-slate-200 px-2.5 dark:bg-slate-800">
+      <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+      <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+      <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
+    </div>
+  );
+}
+
 // Ventanita donde se arma una página con esqueletos: navbar arriba,
 // sidebar a la izquierda, contenido y footer. Si se pasa una paleta,
 // todo se pinta con sus colores.
@@ -37,13 +47,7 @@ export function Marco({
       style={vars}
       className={"sk-marco overflow-hidden rounded-xl ring-1 ring-black/10 dark:ring-white/10 " + className}
     >
-      {barra && (
-        <div className="flex h-5 items-center gap-1 bg-slate-200 px-2.5 dark:bg-slate-800">
-          <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
-          <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-          <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
-        </div>
-      )}
+      {barra && <BarraNavegador />}
       <div
         className="sk flex flex-col overflow-hidden"
         style={{ aspectRatio: relacion, fontSize: escala === 1 ? undefined : `${escala}cqw` }}
@@ -64,6 +68,40 @@ export function Marco({
             )}
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+// Captura de un sitio real que usa el layout, con el esquema en la esquina
+// (el esquema sí se pinta con la paleta elegida).
+export function MarcoFoto({
+  paleta,
+  foto,
+  lado = "center",
+  Vista,
+  barra = true,
+  relacion = "16 / 10",
+}: {
+  paleta?: Paleta | null;
+  foto: string;
+  lado?: "left" | "center" | "right";
+  Vista: ComponentType;
+  barra?: boolean;
+  relacion?: string;
+}) {
+  return (
+    <div aria-hidden="true" className="relative overflow-hidden rounded-xl ring-1 ring-black/10 dark:ring-white/10">
+      {barra && <BarraNavegador />}
+      <img
+        src={foto}
+        alt=""
+        loading="lazy"
+        style={{ aspectRatio: relacion, objectPosition: lado }}
+        className="block w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none"
+      />
+      <div className="absolute right-[3%] bottom-[4%] w-[30%] rounded-xl shadow-lg ring-2 ring-white">
+        <Marco paleta={paleta} barra={false} Cuerpo={Vista} />
       </div>
     </div>
   );

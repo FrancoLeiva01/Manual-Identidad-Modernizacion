@@ -1,8 +1,30 @@
-import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Ban, Check, ChevronDown, Copy, Plus, RotateCcw, Sparkles, Trash2 } from "lucide-react";
+import {
+  ArrowRight,
+  Ban,
+  Check,
+  ChevronDown,
+  Copy,
+  Plus,
+  RotateCcw,
+  Sparkles,
+  Trash2,
+} from "lucide-react";
 import { FondoFoto } from "../components/home/fondoFoto";
-import { Marco, MarcoMovil, PiezaSuelta } from "../components/esqueletos/Marco";
+import {
+  Marco,
+  MarcoFoto,
+  MarcoMovil,
+  PiezaSuelta,
+} from "../components/esqueletos/Marco";
 import { Relleno } from "../components/esqueletos/vistas";
 import { RellenoMovil } from "../components/esqueletos/vistasMovil";
 import {
@@ -17,6 +39,7 @@ import {
 import { paletas } from "../content/paletas";
 import {
   animaciones,
+  efectosDe,
   estilos,
   frameworks,
   generarPrompt,
@@ -36,8 +59,15 @@ import { usePedido } from "../context/pedido";
 import { MAX_RUTAS } from "../context/PedidoProvider";
 import { herramientas } from "../content/recursos";
 import { funcionalidades, libPara } from "../content/extras";
+import { efectosHover, efectosTexto } from "../content/efectos";
+import { TASTE_URL } from "../content/taste";
+import { GrillaEfectos } from "../components/efectos/GrillaEfectos";
 import { vistasHerramientas } from "../components/tecnologias/mapaHerramientas";
 import { ModalGenerar } from "../components/crear/ModalGenerar";
+import { ArranqueRapido } from "../components/crear/ArranqueRapido";
+import { MuestraPersonalidad } from "../components/crear/MuestraPersonalidad";
+import { piezasDe } from "../components/crear/piezas";
+import { personalidadDe, personalidades } from "../content/personalidades";
 
 type ParteLayout = "navbar" | "sidebar" | "footer" | "menuMovil";
 
@@ -46,7 +76,10 @@ const CAMPO =
 
 // Tamaño y zoom de las fichas de cada paso: el Home se ve entero; navbar,
 // sidebar y footer se ven solos y más grandes
-const VISTA_SOLA: Record<"home" | ParteLayout, { relacion: string; escala: number }> = {
+const VISTA_SOLA: Record<
+  "home" | ParteLayout,
+  { relacion: string; escala: number }
+> = {
   home: { relacion: "16 / 10", escala: 1 },
   navbar: { relacion: "16 / 3", escala: 1.4 },
   sidebar: { relacion: "4 / 3", escala: 1.8 },
@@ -61,21 +94,6 @@ const POSICION_MENU: Record<Exclude<UbicacionMenu, "abajo-movil">, string> = {
   "arriba-derecha": "absolute top-6 right-1 w-[36%]",
   "arriba-centro": "absolute top-6 left-1/2 w-[40%] -translate-x-1/2",
 };
-
-// Las piezas de la página que se dibujan en el preview
-function piezasDe(p: Pedido) {
-  const vista = (parte: "home" | ParteLayout) => {
-    const id = p[parte];
-    return id && id !== NINGUNO ? buscarEsqueleto(listaDe[parte], id)?.Vista : undefined;
-  };
-  return {
-    Navbar: vista("navbar"),
-    Sidebar: vista("sidebar"),
-    Footer: vista("footer"),
-    Cuerpo: vista("home"),
-    Menu: vista("menuMovil"),
-  };
-}
 
 export function CrearPage() {
   const { pedido, elegidas } = usePedido();
@@ -93,19 +111,21 @@ export function CrearPage() {
             Crear tu página
           </h1>
           <p className="mt-6 max-w-xl text-base font-medium leading-relaxed text-sobre-fondo-suave sm:text-lg">
-            Elegí la paleta, el Home, la navegación, el footer y las páginas que necesitás. Al final copiás un solo
-            prompt y la IA ya sabe cómo querés todo.
+            Arrancá con un combo o elegí parte por parte. Al final copiás un
+            solo prompt y la IA ya sabe cómo querés todo.
           </p>
           <BotonLimpiar />
         </header>
 
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
           {/* ═══ PASOS ═══ */}
           <div className="flex min-w-0 flex-col gap-6">
+            <ArranqueRapido />
             <PasoProyecto />
             <PasoPaleta />
+            <PasoPersonalidad />
             <PasoEsqueleto
-              n={3}
+              n={4}
               id="crear-home"
               titulo="Home"
               ayuda="La primera pantalla. Mirá los detalles de cada uno en Layouts."
@@ -113,7 +133,7 @@ export function CrearPage() {
               parte="home"
             />
             <PasoEsqueleto
-              n={4}
+              n={5}
               id="crear-navbar"
               titulo="Navbar"
               ayuda="La barra de arriba, igual en todas las rutas."
@@ -122,7 +142,7 @@ export function CrearPage() {
               sinOpcion="Sin navbar"
             />
             <PasoEsqueleto
-              n={5}
+              n={6}
               id="crear-sidebar"
               titulo="Sidebar"
               ayuda="Menú lateral. Casi siempre para sistemas internos."
@@ -131,7 +151,7 @@ export function CrearPage() {
               sinOpcion="Sin sidebar"
             />
             <PasoEsqueleto
-              n={6}
+              n={7}
               id="crear-footer"
               titulo="Footer"
               ayuda="El pie de página, igual en todas las rutas."
@@ -140,7 +160,7 @@ export function CrearPage() {
               sinOpcion="Sin footer"
             />
             <PasoEsqueleto
-              n={7}
+              n={8}
               id="crear-menuMovil"
               titulo="Menú de pestañas"
               ayuda="Una barra de íconos: abajo en el celular o flotando arriba en la compu."
@@ -150,6 +170,7 @@ export function CrearPage() {
               extra={<UbicacionDelMenu />}
             />
             <PasoRutas />
+            <PasoEfectos />
             <PasoRecursos />
             <PasoFunciones />
             <PasoStack />
@@ -161,7 +182,10 @@ export function CrearPage() {
       </div>
 
       {/* Barra fija en celular: progreso + copiar */}
-      <BarraCelular elegidas={elegidas} hayPreview={!!(piezas.Cuerpo || piezas.Navbar)} />
+      <BarraCelular
+        elegidas={elegidas}
+        hayPreview={!!(piezas.Cuerpo || piezas.Navbar)}
+      />
     </div>
   );
 }
@@ -208,7 +232,8 @@ function BotonLimpiar() {
             : "border-sobre-fondo-borde bg-panel-foto text-texto hover:border-red-500 hover:text-red-600")
         }
       >
-        <Trash2 size={15} /> {limpiar.armado ? "¿Seguro? Tocá de nuevo" : "Limpiar todo"}
+        <Trash2 size={15} />{" "}
+        {limpiar.armado ? "¿Seguro? Tocá de nuevo" : "Limpiar todo"}
       </button>
       {/* <span className="text-xs text-sobre-fondo-suave">
         {vacio
@@ -240,18 +265,25 @@ function Paso({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24 rounded-2xl border border-borde bg-superficie p-5 shadow-lg sm:p-6">
+    <section
+      id={id}
+      className="scroll-mt-24 rounded-2xl border border-borde bg-superficie p-5 shadow-lg sm:p-6"
+    >
       <div className="mb-5 flex flex-wrap items-start gap-3">
         <span
           className={
             "grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-black transition-colors " +
-            (hecho ? "bg-green-600 text-white" : "border-2 border-marca text-texto")
+            (hecho
+              ? "bg-green-600 text-white"
+              : "border-2 border-marca text-texto")
           }
         >
           {hecho ? <Check size={16} strokeWidth={3} /> : n}
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-black uppercase tracking-wide text-texto">{titulo}</h2>
+          <h2 className="text-lg font-black uppercase tracking-wide text-texto">
+            {titulo}
+          </h2>
           <p className="text-sm text-texto-suave">{ayuda}</p>
         </div>
         {link && (
@@ -260,7 +292,10 @@ function Paso({
             className="group inline-flex items-center gap-1 self-center text-sm font-semibold text-acento no-underline"
           >
             {link.texto}
-            <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight
+              size={14}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
         )}
       </div>
@@ -300,7 +335,11 @@ function PasoProyecto() {
           />
         </label>
       </div>
-      <div className="mt-4 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Tipo de sitio">
+      <div
+        className="mt-4 grid gap-2 sm:grid-cols-2"
+        role="radiogroup"
+        aria-label="Tipo de sitio"
+      >
         {tiposSitio.map((t) => {
           const activo = pedido.tipoSitio === t.id;
           return (
@@ -309,14 +348,22 @@ function PasoProyecto() {
               type="button"
               role="radio"
               aria-checked={activo}
-              onClick={() => actualizar({ tipoSitio: t.id as Pedido["tipoSitio"] })}
+              onClick={() =>
+                actualizar({ tipoSitio: t.id as Pedido["tipoSitio"] })
+              }
               className={
                 "rounded-xl border-2 px-4 py-3 text-left transition-colors cursor-pointer " +
-                (activo ? "border-marca bg-marca/10" : "border-borde hover:border-texto-suave")
+                (activo
+                  ? "border-marca bg-marca/10"
+                  : "border-borde hover:border-texto-suave")
               }
             >
-              <span className="block text-sm font-bold text-texto">{t.nombre}</span>
-              <span className="block text-xs leading-snug text-texto-suave">{t.pautas[0]}</span>
+              <span className="block text-sm font-bold text-texto">
+                {t.nombre}
+              </span>
+              <span className="block text-xs leading-snug text-texto-suave">
+                {t.pautas[0]}
+              </span>
             </button>
           );
         })}
@@ -340,7 +387,12 @@ function PasoPaleta() {
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-5">
         {paletas.map((p) => {
           const activo = pedido.paleta === p.nombre;
-          const colores = [p.fondo, p.texto, p.acento, ...(p.acento2 ? [p.acento2] : [])];
+          const colores = [
+            p.fondo,
+            p.texto,
+            p.acento,
+            ...(p.acento2 ? [p.acento2] : []),
+          ];
           return (
             <button
               key={p.nombre}
@@ -349,7 +401,9 @@ function PasoPaleta() {
               onClick={() => alternar("paleta", p.nombre)}
               className={
                 "group flex flex-col overflow-hidden rounded-xl border-2 text-left transition-all hover:-translate-y-0.5 cursor-pointer " +
-                (activo ? "border-marca bg-marca/10" : "border-borde hover:border-texto-suave")
+                (activo
+                  ? "border-marca bg-marca/10"
+                  : "border-borde hover:border-texto-suave")
               }
             >
               {/* Miniatura de la referencia (la Muni no tiene: va su logo) */}
@@ -363,7 +417,11 @@ function PasoPaleta() {
                   />
                 ) : (
                   <span className="grid h-full place-items-center">
-                    <img src="/-Isologotipo_Catamarca Capital_blanco.png" alt="" className="h-1/3 w-auto object-contain" />
+                    <img
+                      src="/-Isologotipo_Catamarca Capital_blanco.png"
+                      alt=""
+                      className="h-1/3 w-auto object-contain"
+                    />
                   </span>
                 )}
                 {activo && (
@@ -375,16 +433,54 @@ function PasoPaleta() {
               {/* Los colores, en franja */}
               <span className="flex h-1.5">
                 {colores.map((c) => (
-                  <span key={c.hex} className="flex-1" style={{ backgroundColor: c.hex }} />
+                  <span
+                    key={c.hex}
+                    className="flex-1"
+                    style={{ backgroundColor: c.hex }}
+                  />
                 ))}
               </span>
               <span className="block min-w-0 px-2 py-1.5">
-                <span className="block truncate text-xs font-bold text-texto">{p.nombre}</span>
-                <span className="block truncate text-[11px] text-texto-suave">{p.idealPara}</span>
+                <span className="block truncate text-xs font-bold text-texto">
+                  {p.nombre}
+                </span>
+                <span className="block truncate text-[11px] text-texto-suave">
+                  {p.idealPara}
+                </span>
               </span>
             </button>
           );
         })}
+      </div>
+    </Paso>
+  );
+}
+
+// ─── 3. Personalidad ──────────────────────────────────────────────────
+function PasoPersonalidad() {
+  const { pedido, alternar } = usePedido();
+  const paleta = paletaDe(pedido);
+  return (
+    <Paso
+      n={3}
+      id="crear-personalidad"
+      titulo="Personalidad"
+      ayuda="La paleta pone los colores; esto define las letras, las formas y cómo habla la página."
+      hecho={!!pedido.personalidad}
+    >
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
+        {personalidades.map((x) => (
+          <Ficha
+            key={x.id}
+            activo={pedido.personalidad === x.id}
+            onClick={() => alternar("personalidad", x.id)}
+            titulo={x.nombre}
+            detalle={x.descripcion}
+            detalleEntero
+          >
+            <MuestraPersonalidad x={x} paleta={paleta} />
+          </Ficha>
+        ))}
       </div>
     </Paso>
   );
@@ -397,7 +493,11 @@ function UbicacionDelMenu() {
   return (
     <div className="mt-5">
       <p className="mb-2 text-sm font-semibold text-texto">¿Dónde va?</p>
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4" role="radiogroup" aria-label="Ubicación del menú">
+      <div
+        className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4"
+        role="radiogroup"
+        aria-label="Ubicación del menú"
+      >
         {ubicacionesMenu.map((u) => {
           const activo = pedido.ubicacionMenu === u.id;
           return (
@@ -409,13 +509,19 @@ function UbicacionDelMenu() {
               onClick={() => actualizar({ ubicacionMenu: u.id })}
               className={
                 "flex items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left transition-colors cursor-pointer " +
-                (activo ? "border-marca bg-marca/10" : "border-borde hover:border-texto-suave")
+                (activo
+                  ? "border-marca bg-marca/10"
+                  : "border-borde hover:border-texto-suave")
               }
             >
               <MiniUbicacion id={u.id} activo={activo} />
               <span className="min-w-0">
-                <span className="block text-sm font-bold text-texto">{u.nombre}</span>
-                <span className="block text-xs leading-snug text-texto-suave">{u.detalle}</span>
+                <span className="block text-sm font-bold text-texto">
+                  {u.nombre}
+                </span>
+                <span className="block text-xs leading-snug text-texto-suave">
+                  {u.detalle}
+                </span>
               </span>
             </button>
           );
@@ -431,7 +537,11 @@ function MiniUbicacion({ id, activo }: { id: UbicacionMenu; activo: boolean }) {
   if (id === "abajo-movil") {
     return (
       <span className="relative h-10 w-6 shrink-0 rounded-md border-2 border-texto-suave/60">
-        <span className={"absolute inset-x-0.5 bottom-0.5 h-1.5 rounded-sm " + barra} />
+        <span
+          className={
+            "absolute inset-x-0.5 bottom-0.5 h-1.5 rounded-sm " + barra
+          }
+        />
       </span>
     );
   }
@@ -448,7 +558,7 @@ function MiniUbicacion({ id, activo }: { id: UbicacionMenu; activo: boolean }) {
   );
 }
 
-// ─── 3 a 7. Home, navbar, sidebar, footer, menú de pestañas ──────────
+// ─── 4 a 8. Home, navbar, sidebar, footer, menú de pestañas ──────────
 function PasoEsqueleto({
   n,
   id,
@@ -480,10 +590,17 @@ function PasoEsqueleto({
         ? { Navbar: e.Vista }
         : parte === "sidebar"
           ? { Sidebar: e.Vista }
-          : { Footer: e.Vista }; // footer y menú del celular van abajo
+          : { Footer: e.Vista };
 
   return (
-    <Paso n={n} id={id} titulo={titulo} ayuda={ayuda} hecho={!!pedido[parte]} link={link}>
+    <Paso
+      n={n}
+      id={id}
+      titulo={titulo}
+      ayuda={ayuda}
+      hecho={!!pedido[parte]}
+      link={link}
+    >
       <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
         {listaDe[parte].map((e) => (
           <Ficha
@@ -493,7 +610,24 @@ function PasoEsqueleto({
             titulo={e.nombre}
             detalle={etiquetaPara[e.para]}
           >
-            <Marco paleta={paleta} barra={false} relacion={relacion} escala={escala} {...preview(e)} />
+            {e.foto ? (
+              <MarcoFoto
+                paleta={paleta}
+                foto={e.foto}
+                lado={e.fotoLado}
+                Vista={e.Vista}
+                barra={false}
+                relacion={relacion}
+              />
+            ) : (
+              <Marco
+                paleta={paleta}
+                barra={false}
+                relacion={relacion}
+                escala={escala}
+                {...preview(e)}
+              />
+            )}
           </Ficha>
         ))}
         {sinOpcion && (
@@ -522,12 +656,15 @@ function Ficha({
   onClick,
   titulo,
   detalle,
+  detalleEntero = false,
   children,
 }: {
   activo: boolean;
   onClick: () => void;
   titulo: string;
   detalle: string;
+  // Muestra el detalle completo en vez de cortarlo en una línea
+  detalleEntero?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -537,19 +674,32 @@ function Ficha({
       onClick={onClick}
       className={
         "group relative flex flex-col gap-2 rounded-xl border-2 p-2 text-left transition-all hover:-translate-y-0.5 cursor-pointer " +
-        (activo ? "border-marca bg-marca/10" : "border-borde hover:border-texto-suave")
+        (activo
+          ? "border-marca bg-marca/10"
+          : "border-borde hover:border-texto-suave")
       }
     >
       {children}
       <span className="flex items-center justify-between gap-2 px-1 pb-0.5">
         <span className="min-w-0">
-          <span className="block truncate text-sm font-bold text-texto">{titulo}</span>
-          <span className="block truncate text-xs text-texto-suave">{detalle}</span>
+          <span className="block truncate text-sm font-bold text-texto">
+            {titulo}
+          </span>
+          <span
+            className={
+              "block text-xs text-texto-suave " +
+              (detalleEntero ? "leading-snug" : "truncate")
+            }
+          >
+            {detalle}
+          </span>
         </span>
         <span
           className={
             "grid h-6 w-6 shrink-0 place-items-center rounded-full transition-colors " +
-            (activo ? "bg-marca text-white" : "border border-borde text-transparent group-hover:text-texto-suave")
+            (activo
+              ? "bg-marca text-white"
+              : "border border-borde text-transparent group-hover:text-texto-suave")
           }
         >
           <Check size={13} strokeWidth={3} />
@@ -559,7 +709,7 @@ function Ficha({
   );
 }
 
-// ─── 7. Rutas extra ───────────────────────────────────────────────────
+// ─── 9. Rutas extra ───────────────────────────────────────────────────
 function PasoRutas() {
   const { pedido, agregarRuta, editarRuta, quitarRuta } = usePedido();
   const paleta = paletaDe(pedido);
@@ -568,7 +718,7 @@ function PasoRutas() {
 
   return (
     <Paso
-      n={8}
+      n={9}
       id="crear-rutas"
       titulo="Más páginas"
       ayuda="Además del Home, ¿qué otras rutas lleva? Cada una con su esqueleto."
@@ -580,10 +730,18 @@ function PasoRutas() {
           {pedido.rutas.map((r, i) => {
             const e = buscarEsqueleto(todasLasPaginas, r.tipo);
             return (
-              <li key={r.id} className="grid gap-4 rounded-xl border border-borde bg-superficie-suave p-3 sm:grid-cols-[10rem_1fr]">
+              <li
+                key={r.id}
+                className="grid gap-4 rounded-xl border border-borde bg-superficie-suave p-3 sm:grid-cols-[10rem_1fr]"
+              >
                 <div className="order-2 sm:order-1">
                   {e?.movil ? (
-                    <MarcoMovil paleta={paleta} Pantalla={e.Vista} Menu={Menu} className="mx-auto w-24" />
+                    <MarcoMovil
+                      paleta={paleta}
+                      Pantalla={e.Vista}
+                      Menu={Menu}
+                      className="mx-auto w-24"
+                    />
                   ) : e ? (
                     <Marco paleta={paleta} barra={false} Cuerpo={e.Vista} />
                   ) : (
@@ -594,12 +752,19 @@ function PasoRutas() {
                 </div>
                 <div className="order-1 flex min-w-0 flex-col gap-2 sm:order-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black text-marca">#{i + 2}</span>
+                    <span className="text-xs font-black text-marca">
+                      #{i + 2}
+                    </span>
                     <input
                       aria-label="Nombre de la página"
                       className={CAMPO + " font-semibold"}
                       value={r.nombre}
-                      onChange={(ev) => editarRuta(r.id, { nombre: ev.target.value, ruta: slug(ev.target.value) })}
+                      onChange={(ev) =>
+                        editarRuta(r.id, {
+                          nombre: ev.target.value,
+                          ruta: slug(ev.target.value),
+                        })
+                      }
                       placeholder="Nombre"
                     />
                     <button
@@ -616,14 +781,18 @@ function PasoRutas() {
                       aria-label="Ruta"
                       className={CAMPO + " font-mono"}
                       value={r.ruta}
-                      onChange={(ev) => editarRuta(r.id, { ruta: ev.target.value })}
+                      onChange={(ev) =>
+                        editarRuta(r.id, { ruta: ev.target.value })
+                      }
                       placeholder="/ruta"
                     />
                     <select
                       aria-label="Esqueleto de la página"
                       className={CAMPO + " cursor-pointer"}
                       value={r.tipo ?? ""}
-                      onChange={(ev) => editarRuta(r.id, { tipo: ev.target.value || null })}
+                      onChange={(ev) =>
+                        editarRuta(r.id, { tipo: ev.target.value || null })
+                      }
                     >
                       <option value="">A criterio de la IA</option>
                       <optgroup label="Web">
@@ -646,7 +815,9 @@ function PasoRutas() {
                     aria-label="Algo más sobre esta página"
                     className={CAMPO}
                     value={r.detalle}
-                    onChange={(ev) => editarRuta(r.id, { detalle: ev.target.value })}
+                    onChange={(ev) =>
+                      editarRuta(r.id, { detalle: ev.target.value })
+                    }
                     placeholder="Opcional: qué tiene que mostrar (ej: turnos del día con su estado)"
                   />
                 </div>
@@ -678,12 +849,38 @@ function PasoRutas() {
           </button>
         ))}
       </div>
-      {lleno && <p className="mt-2 text-xs text-texto-suave">Hasta {MAX_RUTAS} páginas extra por prompt.</p>}
+      {lleno && (
+        <p className="mt-2 text-xs text-texto-suave">
+          Hasta {MAX_RUTAS} páginas extra por prompt.
+        </p>
+      )}
     </Paso>
   );
 }
 
-// ─── 9. Recursos ──────────────────────────────────────────────────────
+// ─── 10. Efectos ───────────────────────────────────────────────────────
+function PasoEfectos() {
+  const { pedido } = usePedido();
+  return (
+    <Paso
+      n={10}
+      id="crear-efectos"
+      titulo="Efectos"
+      ayuda="Textos que se animan y tarjetas que responden al mouse. Se ven con los colores de tu paleta."
+      hecho={pedido.efectos.length > 0}
+      link={{ to: "/efectos", texto: "Ver Efectos" }}
+    >
+      <GrillaEfectos
+        grupos={[
+          { titulo: "Animaciones de texto", lista: efectosTexto },
+          { titulo: "Al pasar el mouse", lista: efectosHover },
+        ]}
+      />
+    </Paso>
+  );
+}
+
+// ─── 11. Recursos ──────────────────────────────────────────────────────
 function PasoRecursos() {
   const { pedido, actualizar } = usePedido();
   const alternarRecurso = (nombre: string) =>
@@ -695,7 +892,7 @@ function PasoRecursos() {
 
   return (
     <Paso
-      n={9}
+      n={11}
       id="crear-recursos"
       titulo="Recursos"
       ayuda="De dónde sacar fuentes, íconos, ilustraciones y fondos. Elegí los que quieras."
@@ -705,7 +902,9 @@ function PasoRecursos() {
       <div className="grid gap-5 xl:grid-cols-2">
         {herramientas.map((g) => (
           <div key={g.grupo}>
-            <p className="mb-2 text-[11px] font-bold tracking-wider text-texto-suave uppercase">{g.grupo}</p>
+            <p className="mb-2 text-[11px] font-bold tracking-wider text-texto-suave uppercase">
+              {g.grupo}
+            </p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {g.items.map((h) => {
                 const Vista = vistasHerramientas[h.nombre];
@@ -719,13 +918,22 @@ function PasoRecursos() {
                     title={h.descripcion}
                     className={
                       "group relative flex flex-col overflow-hidden rounded-xl border-2 text-left transition-all hover:-translate-y-0.5 cursor-pointer " +
-                      (activo ? "border-marca" : "border-borde hover:border-texto-suave")
+                      (activo
+                        ? "border-marca"
+                        : "border-borde hover:border-texto-suave")
                     }
                   >
-                    <span aria-hidden="true" className="pointer-events-none relative block h-16 overflow-hidden">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none relative block h-16 overflow-hidden"
+                    >
                       {/* Se dibuja al doble y se achica a la mitad, para que entre sin apretarse */}
                       <span className="absolute top-0 left-0 block h-[200%] w-[200%] origin-top-left scale-50">
-                      {Vista ? <Vista /> : <span className="block h-full bg-superficie-suave" />}
+                        {Vista ? (
+                          <Vista />
+                        ) : (
+                          <span className="block h-full bg-superficie-suave" />
+                        )}
                       </span>
                     </span>
                     <span
@@ -738,7 +946,9 @@ function PasoRecursos() {
                       <span
                         className={
                           "grid h-4 w-4 shrink-0 place-items-center rounded-full " +
-                          (activo ? "bg-marca text-white" : "border border-borde text-transparent")
+                          (activo
+                            ? "bg-marca text-white"
+                            : "border border-borde text-transparent")
                         }
                       >
                         <Check size={10} strokeWidth={3} />
@@ -755,17 +965,19 @@ function PasoRecursos() {
   );
 }
 
-// ─── 10. Funcionalidades ──────────────────────────────────────────────
+// ─── 12. Funcionalidades ──────────────────────────────────────────────
 function PasoFunciones() {
   const { pedido, actualizar } = usePedido();
   const alternarFuncion = (id: string) =>
     actualizar({
-      funciones: pedido.funciones.includes(id) ? pedido.funciones.filter((x) => x !== id) : [...pedido.funciones, id],
+      funciones: pedido.funciones.includes(id)
+        ? pedido.funciones.filter((x) => x !== id)
+        : [...pedido.funciones, id],
     });
 
   return (
     <Paso
-      n={10}
+      n={12}
       id="crear-funciones"
       titulo="Qué tiene que hacer"
       ayuda="Marcá lo que necesita. La librería se ajusta al framework que elijas abajo."
@@ -783,7 +995,9 @@ function PasoFunciones() {
               onClick={() => alternarFuncion(f.id)}
               className={
                 "flex flex-col gap-2 rounded-xl border-2 p-3 text-left transition-all hover:-translate-y-0.5 cursor-pointer " +
-                (activo ? "border-marca bg-marca/10" : "border-borde hover:border-texto-suave")
+                (activo
+                  ? "border-marca bg-marca/10"
+                  : "border-borde hover:border-texto-suave")
               }
             >
               <span className="flex items-center justify-between">
@@ -795,15 +1009,22 @@ function PasoFunciones() {
                 >
                   <Icono size={18} />
                 </span>
-                {activo && <Check size={16} strokeWidth={3} className="text-marca" />}
+                {activo && (
+                  <Check size={16} strokeWidth={3} className="text-marca" />
+                )}
               </span>
               <span>
-                <span className="block text-sm font-bold text-texto">{f.nombre}</span>
-                <span className="block text-xs leading-snug text-texto-suave">{f.descripcion}</span>
+                <span className="block text-sm font-bold text-texto">
+                  {f.nombre}
+                </span>
+                <span className="block text-xs leading-snug text-texto-suave">
+                  {f.descripcion}
+                </span>
               </span>
               <span
                 className={
-                  "mt-auto block font-mono text-[10px] leading-snug " + (activo ? "text-marca" : "text-texto-suave/80")
+                  "mt-auto block font-mono text-[10px] leading-snug " +
+                  (activo ? "text-marca" : "text-texto-suave/80")
                 }
               >
                 {libPara(f, pedido.framework)}
@@ -826,20 +1047,33 @@ function PasoFunciones() {
   );
 }
 
-// ─── 11. Stack ─────────────────────────────────────────────────────────
+// ─── 13. Stack ─────────────────────────────────────────────────────────
 function PasoStack() {
   const { pedido, actualizar } = usePedido();
-  const selects: { campo: "framework" | "estilos" | "lenguaje" | "animaciones"; titulo: string; lista: Opcion[] }[] = [
+  const selects: {
+    campo: "framework" | "estilos" | "lenguaje" | "animaciones";
+    titulo: string;
+    lista: Opcion[];
+  }[] = [
     { campo: "framework", titulo: "Framework", lista: frameworks },
     { campo: "estilos", titulo: "Estilos", lista: estilos },
     { campo: "lenguaje", titulo: "Lenguaje", lista: lenguajes },
     { campo: "animaciones", titulo: "Animaciones", lista: animaciones },
   ];
   return (
-    <Paso n={11} id="crear-stack" titulo="En qué lo hacés" ayuda="La IA lo arma directo en tu stack." hecho>
+    <Paso
+      n={13}
+      id="crear-stack"
+      titulo="En qué lo hacés"
+      ayuda="La IA lo arma directo en tu stack."
+      hecho
+    >
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {selects.map((s) => (
-          <label key={s.campo} className="flex flex-col gap-1.5 text-sm font-semibold text-texto">
+          <label
+            key={s.campo}
+            className="flex flex-col gap-1.5 text-sm font-semibold text-texto"
+          >
             {s.titulo}
             <select
               className={CAMPO + " cursor-pointer"}
@@ -864,6 +1098,40 @@ function PasoStack() {
         />
         Con modo oscuro
       </label>
+      <div
+        className={
+          "mt-4 rounded-xl border-2 p-4 transition-colors " +
+          (pedido.taste ? "border-marca bg-marca/10" : "border-borde")
+        }
+      >
+        <label className="flex items-start gap-3 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={pedido.taste}
+            onChange={(e) => actualizar({ taste: e.target.checked })}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-(--color-marca)"
+          />
+          <span>
+            <span className="block text-sm font-bold text-texto">
+              Con buen gusto incluido (taste skill)
+            </span>
+            <span className="mt-0.5 block text-sm leading-snug text-texto-suave">
+              El prompt le pide a Claude que instale esta skill de diseño en tu
+              proyecto, para que la página no salga genérica. Lo que elegiste
+              acá siempre manda. Necesita Node 22.20 o más nuevo y baja unos 120
+              MB.
+            </span>
+          </span>
+        </label>
+        <a
+          href={TASTE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-2 ml-7 inline-block text-sm font-semibold text-acento no-underline hover:underline"
+        >
+          Ver qué instala
+        </a>
+      </div>
     </Paso>
   );
 }
@@ -893,7 +1161,13 @@ function useGenerar(pedido: Pedido, prompt: string) {
     setAbierto(true);
   };
   const modal = abierto && (
-    <ModalGenerar onCerrar={cerrar} pedido={pedido} prompt={prompt} copiado={copiado} onCopiar={() => copiar(prompt)} />
+    <ModalGenerar
+      onCerrar={cerrar}
+      pedido={pedido}
+      prompt={prompt}
+      copiado={copiado}
+      onCopiar={() => copiar(prompt)}
+    />
   );
   return { copiado, copiar, abrir, modal };
 }
@@ -907,25 +1181,54 @@ function Carrito() {
   const paleta = paletaDe(pedido);
   const piezas = piezasDe(pedido);
   const rutaVista = pedido.rutas.find((r) => r.id === vista);
-  const esqRuta = rutaVista ? buscarEsqueleto(todasLasPaginas, rutaVista.tipo) : undefined;
+  const esqRuta = rutaVista
+    ? buscarEsqueleto(todasLasPaginas, rutaVista.tipo)
+    : undefined;
   const Cuerpo = rutaVista ? esqRuta?.Vista : piezas.Cuerpo;
   const prompt = generarPrompt(pedido);
   const { copiado, copiar, abrir, modal } = useGenerar(pedido, prompt);
 
-  const filas: { parte: "paleta" | "home" | ParteLayout; titulo: string; href: string; valor?: string }[] = [
-    { parte: "paleta", titulo: "Paleta", href: "#crear-paleta", valor: paleta?.nombre },
-    { parte: "home", titulo: "Home", href: "#crear-home", valor: buscarEsqueleto(listaDe.home, pedido.home)?.nombre },
+  const filas: {
+    parte: "paleta" | "personalidad" | "home" | ParteLayout;
+    titulo: string;
+    href: string;
+    valor?: string;
+  }[] = [
+    {
+      parte: "paleta",
+      titulo: "Paleta",
+      href: "#crear-paleta",
+      valor: paleta?.nombre,
+    },
+    {
+      parte: "personalidad",
+      titulo: "Estilo",
+      href: "#crear-personalidad",
+      valor: personalidadDe(pedido.personalidad)?.nombre,
+    },
+    {
+      parte: "home",
+      titulo: "Home",
+      href: "#crear-home",
+      valor: buscarEsqueleto(listaDe.home, pedido.home)?.nombre,
+    },
     ...(["navbar", "sidebar", "footer"] as const).map((parte) => ({
       parte,
       titulo: parte[0].toUpperCase() + parte.slice(1),
       href: `#crear-${parte}`,
-      valor: pedido[parte] === NINGUNO ? "No lleva" : buscarEsqueleto(listaDe[parte], pedido[parte])?.nombre,
+      valor:
+        pedido[parte] === NINGUNO
+          ? "No lleva"
+          : buscarEsqueleto(listaDe[parte], pedido[parte])?.nombre,
     })),
     {
       parte: "menuMovil",
       titulo: "Pestañas",
       href: "#crear-menuMovil",
-      valor: pedido.menuMovil === NINGUNO ? "No lleva" : buscarEsqueleto(listaDe.menuMovil, pedido.menuMovil)?.nombre,
+      valor:
+        pedido.menuMovil === NINGUNO
+          ? "No lleva"
+          : buscarEsqueleto(listaDe.menuMovil, pedido.menuMovil)?.nombre,
     },
   ];
 
@@ -937,14 +1240,23 @@ function Carrito() {
     >
       <div className="rounded-2xl border border-borde bg-superficie p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-black uppercase tracking-wider text-texto">Tu página</h2>
-          <span className="rounded-full bg-hover px-2 py-0.5 text-xs font-bold text-texto-suave">{elegidas} / {TOTAL_PARTES}</span>
+          <h2 className="text-sm font-black uppercase tracking-wider text-texto">
+            Tu página
+          </h2>
+          <span className="rounded-full bg-hover px-2 py-0.5 text-xs font-bold text-texto-suave">
+            {elegidas} / {TOTAL_PARTES}
+          </span>
         </div>
 
         {esqRuta?.movil ? (
           // Pantalla de celular: se ve en un teléfono, con el menú inferior
           <div className="grid place-items-center rounded-xl bg-superficie-suave py-4">
-            <MarcoMovil paleta={paleta} Pantalla={esqRuta.Vista} Menu={piezas.Menu} className="w-36" />
+            <MarcoMovil
+              paleta={paleta}
+              Pantalla={esqRuta.Vista}
+              Menu={piezas.Menu}
+              className="w-36"
+            />
           </div>
         ) : (
           <div className="relative">
@@ -966,7 +1278,11 @@ function Carrito() {
                   className="absolute -right-2 -bottom-3 w-[24%]"
                 />
               ) : (
-                <PiezaSuelta paleta={paleta} Vista={piezas.Menu} className={POSICION_MENU[pedido.ubicacionMenu]} />
+                <PiezaSuelta
+                  paleta={paleta}
+                  Vista={piezas.Menu}
+                  className={POSICION_MENU[pedido.ubicacionMenu]}
+                />
               ))}
           </div>
         )}
@@ -993,10 +1309,14 @@ function Carrito() {
         <ul className="m-0 mt-4 flex list-none flex-col divide-y divide-borde p-0">
           {filas.map((f) => (
             <li key={f.parte} className="flex items-center gap-2 py-2 text-sm">
-              <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">{f.titulo}</span>
+              <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">
+                {f.titulo}
+              </span>
               {f.valor ? (
                 <>
-                  <span className="min-w-0 flex-1 truncate font-semibold text-texto">{f.valor}</span>
+                  <span className="min-w-0 flex-1 truncate font-semibold text-texto">
+                    {f.valor}
+                  </span>
                   <button
                     type="button"
                     onClick={() => alternar(f.parte, pedido[f.parte] as string)}
@@ -1007,52 +1327,95 @@ function Carrito() {
                   </button>
                 </>
               ) : (
-                <a href={f.href} className="flex-1 text-sm font-medium text-acento no-underline hover:underline">
+                <a
+                  href={f.href}
+                  className="flex-1 text-sm font-medium text-acento no-underline hover:underline"
+                >
                   Elegir
                 </a>
               )}
             </li>
           ))}
           <li className="flex items-center gap-2 py-2 text-sm">
-            <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">Rutas</span>
+            <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">
+              Rutas
+            </span>
             <span className="flex-1 font-semibold text-texto">
-              {pedido.rutas.length + 1} {pedido.rutas.length ? "páginas" : "página (solo Home)"}
+              {pedido.rutas.length + 1}{" "}
+              {pedido.rutas.length ? "páginas" : "página (solo Home)"}
             </span>
           </li>
           <li className="flex items-center gap-2 py-2 text-sm">
-            <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">Recursos</span>
-            {pedido.recursos.length ? (
-              <span className="min-w-0 flex-1 truncate font-semibold text-texto" title={pedido.recursos.join(", ")}>
-                {pedido.recursos.join(", ")}
+            <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">
+              Efectos
+            </span>
+            {pedido.efectos.length ? (
+              <span className="min-w-0 flex-1 truncate font-semibold text-texto">
+                {efectosDe(pedido)
+                  .map((e) => e.nombre)
+                  .join(", ")}
               </span>
             ) : (
-              <a href="#crear-recursos" className="flex-1 text-sm font-medium text-acento no-underline hover:underline">
+              <a
+                href="#crear-efectos"
+                className="flex-1 text-sm font-medium text-acento no-underline hover:underline"
+              >
                 Elegir
               </a>
             )}
           </li>
           <li className="flex items-center gap-2 py-2 text-sm">
-            <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">Hace</span>
+            <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">
+              Recursos
+            </span>
+            {pedido.recursos.length ? (
+              <span
+                className="min-w-0 flex-1 truncate font-semibold text-texto"
+                title={pedido.recursos.join(", ")}
+              >
+                {pedido.recursos.join(", ")}
+              </span>
+            ) : (
+              <a
+                href="#crear-recursos"
+                className="flex-1 text-sm font-medium text-acento no-underline hover:underline"
+              >
+                Elegir
+              </a>
+            )}
+          </li>
+          <li className="flex items-center gap-2 py-2 text-sm">
+            <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">
+              Hace
+            </span>
             {pedido.funciones.length || pedido.extra.trim() ? (
               <span className="min-w-0 flex-1 truncate font-semibold text-texto">
                 {[
-                  ...funcionalidades.filter((f) => pedido.funciones.includes(f.id)).map((f) => f.nombre),
+                  ...funcionalidades
+                    .filter((f) => pedido.funciones.includes(f.id))
+                    .map((f) => f.nombre),
                   ...(pedido.extra.trim() ? ["y más"] : []),
                 ].join(", ")}
               </span>
             ) : (
-              <a href="#crear-funciones" className="flex-1 text-sm font-medium text-acento no-underline hover:underline">
+              <a
+                href="#crear-funciones"
+                className="flex-1 text-sm font-medium text-acento no-underline hover:underline"
+              >
                 Elegir
               </a>
             )}
           </li>
           <li className="flex items-center gap-2 py-2 text-sm">
-            <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">Stack</span>
+            <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wide text-texto-suave">
+              Stack
+            </span>
             <span className="min-w-0 flex-1 truncate font-semibold text-texto">
               {[
                 frameworks.find((x) => x.id === pedido.framework)?.nombre,
                 estilos.find((x) => x.id === pedido.estilos)?.nombre,
                 pedido.lenguaje.toUpperCase(),
+                ...(pedido.taste ? ["taste"] : []),
               ].join(" · ")}
             </span>
           </li>
@@ -1077,7 +1440,12 @@ function Carrito() {
             aria-expanded={verPrompt}
             className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-texto-suave transition-colors hover:bg-hover hover:text-texto cursor-pointer"
           >
-            <ChevronDown size={14} className={"transition-transform " + (verPrompt ? "rotate-180" : "")} />
+            <ChevronDown
+              size={14}
+              className={
+                "transition-transform " + (verPrompt ? "rotate-180" : "")
+              }
+            />
             {verPrompt ? "Ocultar prompt" : "Ver prompt"}
           </button>
           <button
@@ -1096,7 +1464,8 @@ function Carrito() {
                 : "text-texto-suave hover:bg-red-500/10 hover:text-red-600")
             }
           >
-            <RotateCcw size={13} /> {limpiar.armado ? "¿Seguro? Tocá de nuevo" : "Limpiar todo"}
+            <RotateCcw size={13} />{" "}
+            {limpiar.armado ? "¿Seguro? Tocá de nuevo" : "Limpiar todo"}
           </button>
         </div>
 
@@ -1126,13 +1495,21 @@ function Carrito() {
   );
 }
 
-function BarraCelular({ elegidas, hayPreview }: { elegidas: number; hayPreview: boolean }) {
+function BarraCelular({
+  elegidas,
+  hayPreview,
+}: {
+  elegidas: number;
+  hayPreview: boolean;
+}) {
   const { pedido } = usePedido();
   const { copiado, abrir, modal } = useGenerar(pedido, generarPrompt(pedido));
   return (
     <div className="fixed inset-x-3 bottom-3 z-20 flex items-center gap-3 rounded-2xl bg-slate-900/95 p-2.5 pl-4 text-white shadow-2xl backdrop-blur lg:hidden">
       <a href="#tu-pagina" className="min-w-0 flex-1 text-white no-underline">
-        <span className="block text-xs font-bold uppercase tracking-wider">Tu página · {elegidas}/{TOTAL_PARTES}</span>
+        <span className="block text-xs font-bold uppercase tracking-wider">
+          Tu página · {elegidas}/{TOTAL_PARTES}
+        </span>
         <span className="block truncate text-[11px] text-white/70">
           {hayPreview ? "Ver cómo va quedando" : "Elegí las partes de arriba"}
         </span>

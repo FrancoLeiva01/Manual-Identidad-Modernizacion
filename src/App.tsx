@@ -16,6 +16,7 @@ import { TestingPage } from "./pages/TestingPage";
 import { CrearPage } from "./pages/CrearPage";
 import { PaletasPage } from "./pages/PaletasPage";
 import { RecursosPage } from "./pages/RecursosPage";
+import { EfectosPage } from "./pages/EfectosPage";
 import { PedidoProvider } from "./context/PedidoProvider";
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
               <Route path="/recursos" element={<RecursosPage />} />
               <Route path="/componentes" element={<Navigate to="/recursos" replace />} />
               <Route path="/layouts" element={<Layouts />} />
+              <Route path="/efectos" element={<EfectosPage />} />
               <Route path="/footers" element={<Footers />} />
               <Route path="/navbars" element={<Navbars />} />
               <Route path="/sidebars" element={<Sidebars />} />

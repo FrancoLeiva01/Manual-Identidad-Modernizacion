@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Check, Copy, Download, ExternalLink, X } from "lucide-react";
 import { slug, type Pedido } from "../../content/pedido";
+import { TASTE_CARPETA, TASTE_COMANDO } from "../../content/taste";
 import { crearZip, descargar } from "../../lib/zip";
 
 // Se abre al copiar el prompt: explica cómo convertirlo en el proyecto con
@@ -158,6 +159,14 @@ export function ModalGenerar({
           </Camino>
         </div>
 
+        {pedido.taste && (
+          <p className="m-0 border-t border-borde px-5 py-3 text-xs leading-relaxed text-texto-suave sm:px-6">
+            <b className="text-texto">Incluye la taste skill.</b> Al arrancar, Claude te va a pedir permiso para
+            instalarla con <code className="font-mono">npx skills add</code>. Aceptá y sigue solo; si decís que no, arma
+            la página igual.
+          </p>
+        )}
+
         {/* Pie */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-borde bg-superficie-suave px-5 py-3 text-xs text-texto-suave sm:px-6">
           <span>
@@ -255,7 +264,14 @@ Este proyecto se arma a partir del pedido en \`PROMPT.md\`, hecho con la página
 - Generá el proyecto en ESTA carpeta (no en una subcarpeta). Si usás un
   scaffolder, corrélo sobre la carpeta actual (por ejemplo \`npm create vite@latest .\`).
 - No borres \`PROMPT.md\` ni este archivo: sirven para cambios futuros.
-- Al terminar, instalá las dependencias, verificá que compile y explicá cómo
+${
+        pedido.taste
+          ? `- Para todo lo visual usá la skill \`design-taste-frontend\` (\`${TASTE_CARPETA}\`). Si falta, instalala con
+  \`${TASTE_COMANDO}\`.
+  Si contradice a \`PROMPT.md\`, gana \`PROMPT.md\`.
+`
+          : ""
+      }- Al terminar, instalá las dependencias, verificá que compile y explicá cómo
   levantarlo en modo desarrollo.
 `,
     },
@@ -272,6 +288,10 @@ desde lo que hay en vez de empezar de cero.
 $ARGUMENTS
 `,
     },
+    // La skill pesa más de 100 MB y se vuelve a instalar con un comando: no se sube al repo
+    ...(pedido.taste
+      ? [{ nombre: ".gitignore", contenido: `node_modules\ndist\n.env\n.taste-skill\n${TASTE_CARPETA}\n` }]
+      : []),
     {
       // Si falta la extensión, VS Code ofrece instalarla al abrir la carpeta
       nombre: ".vscode/extensions.json",

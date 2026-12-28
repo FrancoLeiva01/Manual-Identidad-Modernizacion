@@ -3,10 +3,10 @@ import { Check, Plus, Sparkles } from "lucide-react";
 import { etiquetaPara, type Esqueleto } from "../../content/esqueletos";
 import { paletaDe, type Parte } from "../../content/pedido";
 import { usePedido } from "../../context/pedido";
-import { Marco, MarcoMovil } from "./Marco";
+import { Marco, MarcoFoto, MarcoMovil } from "./Marco";
 import { Relleno } from "./vistas";
 
-type Destino = Exclude<Parte, "paleta"> | "ruta";
+type Destino = Exclude<Parte, "paleta" | "personalidad"> | "ruta";
 
 // Grilla de esqueletos con el botón para sumarlos a tu página (Crear +)
 export function Galeria({ lista, destino }: { lista: Esqueleto[]; destino: Destino }) {
@@ -73,6 +73,8 @@ function TarjetaEsqueleto({ e, destino }: { e: Esqueleto; destino: Destino }) {
           <Marco paleta={paleta} barra={false} relacion="100 / 30" Footer={e.Vista} className="mx-auto max-w-80" />
         ) : e.movil ? (
           <MarcoMovil paleta={paleta} Pantalla={e.Vista} className="mx-auto w-[min(10rem,80%)]" />
+        ) : e.foto ? (
+          <MarcoFoto paleta={paleta} foto={e.foto} lado={e.fotoLado} Vista={e.Vista} />
         ) : (
           <Marco paleta={paleta} {...piezas} />
         )}

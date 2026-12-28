@@ -16,6 +16,11 @@ export interface Esqueleto {
   prompt: string;
   para: ParaQuien;
   Vista: ComponentType;
+  // Captura de un sitio real (public/layouts) que usa este layout. En las tarjetas
+  // se ve la foto, con el esquema chiquito en una esquina.
+  foto?: string;
+  // De qué lado se apoya la foto si no entra entera (por defecto, al centro)
+  fotoLado?: "left" | "right";
   // true = pantalla de celular: se muestra dentro de un teléfono
   movil?: boolean;
 }
@@ -34,12 +39,14 @@ export const homes: Esqueleto[] = [
   },
   {
     id: "hero-dividido",
-    nombre: "Hero dividido",
-    descripcion: "Texto a la izquierda, imagen grande a la derecha y una fila de logos.",
+    nombre: "Split screen",
+    descripcion: "Pantalla partida en dos: imagen de un lado, texto y botones del otro.",
     para: "publico",
     prompt:
-      "Hero en dos columnas: a la izquierda una etiqueta, título grande en dos líneas, párrafo de tres líneas y dos botones; a la derecha una imagen grande con bordes redondeados. Debajo, una fila con 5 logos de organismos o aliados en gris.",
+      "Split screen (split screen layout: image left, copy right): la primera pantalla partida en dos mitades iguales de alto completo. A la izquierda, una imagen o ilustración grande que ocupa toda su mitad; a la derecha, centrado en vertical, un título de dos líneas, una bajada corta y dos botones apilados del mismo ancho (el principal en acento, el secundario solo con borde). En celular se apilan: primero el texto con los botones, después la imagen.",
     Vista: V.HomeHeroDividido,
+    foto: "/layouts/split-screen.jpg",
+    fotoLado: "right",
   },
   {
     id: "portal",
@@ -51,8 +58,40 @@ export const homes: Esqueleto[] = [
     Vista: V.HomePortal,
   },
   {
+    id: "full-bleed",
+    nombre: "Hero full bleed",
+    descripcion: "Una foto gigante de borde a borde con el título apoyado encima.",
+    para: "publico",
+    prompt:
+      "Hero full bleed (full-bleed hero image, edge to edge, copy bottom-left): una sola foto de muy buena calidad que ocupa toda la primera pantalla, de borde a borde, sin márgenes ni bordes redondeados. Abajo a la izquierda, sobre un degradé oscuro suave que asegure el contraste: una etiqueta chica, un título grande de dos líneas, una bajada de una línea y un botón. La navbar va transparente encima de la foto y toma fondo al hacer scroll. El resto del contenido recién aparece al bajar.",
+    Vista: V.HomeFullBleed,
+    foto: "/layouts/full-bleed.jpg",
+    fotoLado: "left",
+  },
+  {
+    id: "editorial-asimetrico",
+    nombre: "Editorial asimétrico",
+    descripcion: "Fotos de distinto tamaño repartidas sin simetría y mucho aire.",
+    para: "publico",
+    prompt:
+      "Editorial asimétrico (asymmetric editorial layout, offset images, generous white space): composición de revista sobre un fondo liso. Un título en mayúsculas de 3 o 4 líneas en el centro, con una de las líneas en itálica, y tres fotos de tamaños distintos ubicadas a propósito fuera de eje: una arriba a la izquierda, una más alta a la derecha que el título apenas pisa y una abajo que se corta con el borde de la pantalla. Fotos sin bordes redondeados, mucho espacio vacío y un link subrayado como única acción. Armalo con CSS Grid (no con posiciones absolutas sueltas) y en celular pasalo a una columna alternando fotos anchas y angostas.",
+    Vista: V.HomeAsimetrico,
+    foto: "/layouts/editorial-asimetrico.jpg",
+  },
+  {
+    id: "masonry",
+    nombre: "Masonry",
+    descripcion: "Título con buscador y columnas de fotos que se apilan como ladrillos.",
+    para: "publico",
+    prompt:
+      "Masonry (masonry grid, columns of images with different heights): arriba, título, una línea de texto y un buscador ancho tipo pastilla; debajo, tres columnas de imágenes de distintas alturas que se apilan como ladrillos, con la misma separación en horizontal y vertical y sin recortar las fotos. Al pasar el mouse, cada foto muestra su título y autor. Dos columnas en tablet y una en celular; reservá el alto de cada imagen para que la página no salte al cargar.",
+    Vista: V.HomeMasonry,
+    foto: "/layouts/masonry.jpg",
+    fotoLado: "left",
+  },
+  {
     id: "editorial",
-    nombre: "Editorial",
+    nombre: "Diario",
     descripcion: "Nota destacada grande, columna de notas al costado y grilla de 4 abajo.",
     para: "publico",
     prompt:
@@ -61,12 +100,13 @@ export const homes: Esqueleto[] = [
   },
   {
     id: "bento",
-    nombre: "Bento",
-    descripcion: "Grilla de cards de distintos tamaños, con un bloque oscuro protagonista.",
+    nombre: "Bento grid",
+    descripcion: "Cards de distintos tamaños encastradas, como una lonchera japonesa.",
     para: "publico",
     prompt:
-      "Grilla tipo bento de 4 columnas: un bloque grande (2x2) en el color de texto con título, bajada y botón; al lado un gráfico de barras ancho, una card con ícono y número grande, una imagen, una card de texto, una card ancha con avatar y una card chica en el color de acento con un llamado a la acción.",
+      "Bento grid (bento grid layout, rounded cards of different sizes): una grilla de 4 columnas donde las cards encastran sin dejar huecos. Una grande (2x2) con imagen y título, una ancha en el color de acento con un mensaje corto, dos chicas (un ícono o dato, y una imagen) y abajo una imagen chica al lado de una card ancha oscura con título y botón. Todas con el mismo radio y la misma separación, una sola idea por card y fondos distintos entre vecinas. En tablet pasa a 2 columnas y en celular a una.",
     Vista: V.HomeBento,
+    foto: "/layouts/bento.jpg",
   },
   {
     id: "dashboard",
@@ -278,11 +318,14 @@ export const paginas: Esqueleto[] = [
   },
   {
     id: "galeria",
-    nombre: "Galería",
-    descripcion: "Filtros tipo pastilla y grilla de imágenes en mosaico.",
+    nombre: "Galería masonry",
+    descripcion: "Filtros tipo pastilla y columnas de fotos que se apilan como ladrillos.",
     para: "publico",
-    prompt: "Galería: título con filtros tipo pastilla (el activo en acento) y una grilla mosaico de 4 columnas con imágenes de distintas alturas que se abren en grande al tocarlas.",
+    prompt:
+      "Galería masonry (masonry grid, columns of images with different heights): título con filtros tipo pastilla (el activo en acento) y tres columnas de imágenes de distintas alturas que se apilan como ladrillos, sin recortarlas y con la misma separación en los dos sentidos. Al tocar una se abre en grande, con flechas, y se cierra con Escape. Dos columnas en tablet y una en celular.",
     Vista: V.PagGaleria,
+    foto: "/layouts/masonry.jpg",
+    fotoLado: "left",
   },
   {
     id: "faq",

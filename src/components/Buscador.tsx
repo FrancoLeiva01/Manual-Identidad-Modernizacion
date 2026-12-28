@@ -17,6 +17,7 @@ const secciones = [
   { titulo: "Paletas", url: "/paletas", detalle: "Caja de herramientas · colores para tu página" },
   { titulo: "Recursos", url: "/recursos", detalle: "Caja de herramientas · fuentes, íconos, ilustraciones, fondos" },
   { titulo: "Layouts", url: "/layouts", detalle: "Caja de herramientas · esqueletos de Home y páginas" },
+  { titulo: "Efectos", url: "/efectos", detalle: "Caja de herramientas · textos animados y efectos de mouse" },
   { titulo: "Footers", url: "/footers", detalle: "Caja de herramientas" },
   { titulo: "Navbars", url: "/navbars", detalle: "Caja de herramientas" },
   { titulo: "Sidebars", url: "/sidebars", detalle: "Caja de herramientas" },

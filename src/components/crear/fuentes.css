@@ -1,0 +1,8 @@
+/* Fuentes de muestra del paso "Personalidad" (Google Fonts, licencia OFL).
+   Se bajan recién cuando se ve una ficha que las usa. */
+@font-face { font-family: "Muestra Bricolage"; src: url("/fuentes/bricolage.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Muestra Instrument"; src: url("/fuentes/instrument-serif.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Muestra Fredoka"; src: url("/fuentes/fredoka.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Muestra Public"; src: url("/fuentes/public-sans.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Muestra JetBrains"; src: url("/fuentes/jetbrains-mono.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Muestra Anton"; src: url("/fuentes/anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }

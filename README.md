@@ -21,8 +21,8 @@ Stack: React 19 + TypeScript + Vite, Tailwind CSS v4, `react-router-dom`, `lucid
 | --- | --- | --- |
 | **Home** | `/` | Presentación, **Fundamentos** de la marca (colores oficiales, tipografía, reglas del logo) y el carrusel del equipo |
 | **Proyectos** | `/expediente/:id` | La ficha de cada proyecto: descripción, stack, componentes, capturas, links y el equipo con sus caricaturas |
-| **Crear +** | `/crear` | Armás tu página como un carrito (paleta, Home, navbar, sidebar, footer, rutas extra y stack) y copiás un solo prompt para la IA. Lo elegido queda guardado en el navegador |
-| **Caja de herramientas** | `/paletas`, `/recursos`, `/layouts`, `/navbars`, `/sidebars`, `/footers` | Paletas, páginas de fuentes/íconos/fondos, esqueletos de páginas y código de layouts para copiar. Todo se puede sumar a Crear + |
+| **Crear +** | `/crear` | Armás tu página como un carrito (un combo listo o parte por parte: paleta, personalidad, Home, navbar, sidebar, footer, rutas extra, efectos y stack) y copiás un solo prompt para la IA. Lo elegido queda guardado en el navegador |
+| **Caja de herramientas** | `/paletas`, `/recursos`, `/layouts`, `/efectos`, `/navbars`, `/sidebars`, `/footers` | Paletas, páginas de fuentes/íconos/fondos, esqueletos de páginas, textos animados y efectos de mouse, y código de layouts para copiar. Todo se puede sumar a Crear + |
 | **Kit UI** | `/ui` | Botones, formularios, tablas, alertas, modal, etc., con vista previa en vivo y descarga en zip |
 | **Tecnologías** | `/tecnologias` | Guías con cuándo usar cada cosa, paso a paso, código y prompts para la IA |
 | **Testing** | `/testing/:id` | Teoría de testing y QA |
@@ -38,6 +38,10 @@ Todo se encuentra con el **buscador** de arriba (`Ctrl + K`). El sidebar se pued
 | `src/content/paletas.ts` | Las paletas de la Caja de herramientas |
 | `src/content/recursos.ts` | Las páginas recomendadas y los pasos de /recursos y /paletas |
 | `src/content/esqueletos.ts` | Los esqueletos (homes, navbars, sidebars, footers, menús de celular, páginas y pantallas mobile) con el texto que va al prompt |
+| `src/content/efectos.ts` | Los efectos (textos animados y de mouse) con el texto que va al prompt. Las demos están en `src/components/efectos/` |
+| `src/content/personalidades.ts` | Las personalidades (tipografía, formas y tono) que van al prompt. Las fuentes de muestra están en `public/fuentes/` |
+| `src/content/combos.ts` | Los combos listos y las reglas de "Sorprendeme" |
+| `src/content/taste.ts` | La taste skill que se instala con el prompt: versión, comando y reglas de diseño |
 | `src/content/pedido.ts` | Opciones de stack de Crear + y el armado del prompt final |
 | `src/components/esqueletos/` | Las miniaturas de los esqueletos y el marco que las compone |
 | `src/content/testing.ts` | Los cursos de la sección Testing |
@@ -45,7 +49,7 @@ Todo se encuentra con el **buscador** de arriba (`Ctrl + K`). El sidebar se pued
 | `src/components/tecnologias/` | Los bloques interactivos de las guías (demo de Motion, conversor JSON, paletas, ejemplos, paso a paso) |
 | `src/snippets/` | Código de los layouts (footers, navbars, sidebars, homes) |
 | `src/ui/` | **Kit UI** para copiar a otros proyectos |
-| `public/` | Logos, caricaturas, capturas de proyectos y de paletas |
+| `public/` | Logos, caricaturas, capturas de proyectos, de paletas y de layouts (`public/layouts`) |
 | `.claude/skills/estilos-manual-identidad/` | Skill para que Claude replique el estilo de este manual en otro sistema |
 
 ## Agregar un proyecto

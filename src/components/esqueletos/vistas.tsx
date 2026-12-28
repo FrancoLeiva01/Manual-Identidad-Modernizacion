@@ -403,26 +403,16 @@ export function HomeHeroCentrado() {
 
 export function HomeHeroDividido() {
   return (
-    <div className="px-[5em] pt-[4em]">
-      <div className="grid grid-cols-2 items-center gap-[5em]">
-        <div className="flex flex-col gap-[1.2em]">
-          <L w={12} h={1} className="opacity-70" />
-          <L w="95%" h={4} x />
-          <L w="70%" h={4} x />
-          <div className="mt-[1em]">
-            <Parrafo lineas={3} />
-          </div>
-          <div className="mt-[1.4em] flex gap-[1.2em]">
-            <A w={12} h={3.8} />
-            <S className="h-[3.8em] w-[12em]" />
-          </div>
+    <div className="grid h-full grid-cols-2">
+      <I className="h-full rounded-none!" />
+      <div className="flex flex-col items-center justify-center gap-[1.4em] px-[6em]">
+        <L w="95%" h={3.4} x />
+        <L w="70%" h={3.4} x />
+        <div className="my-[1em] w-full">
+          <Parrafo lineas={2} />
         </div>
-        <I className="h-[28em]" />
-      </div>
-      <div className="mt-[4em] flex items-center justify-between opacity-70">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <L key={i} w={10} h={2} />
-        ))}
+        <A w="100%" h={4.4} />
+        <div className="sk-l h-[4.4em] w-full rounded-[0.6em] border-[0.2em]" />
       </div>
     </div>
   );
@@ -475,39 +465,100 @@ export function HomeDashboard() {
 
 export function HomeBento() {
   return (
-    <div className="grid h-full grid-cols-4 grid-rows-[1fr_1fr_0.8fr] gap-[1.6em] p-[3em]">
-      <div className="sk-d col-span-2 row-span-2 flex flex-col justify-end gap-[1.2em] rounded-[1.6em] p-[3em]">
-        <L w="80%" h={3.6} x />
-        <L w="55%" h={3.6} x />
-        <div className="mt-[0.6em] w-[70%]">
-          <Parrafo lineas={2} />
-        </div>
-        <A w={12} h={3.6} redondo className="mt-[1em]" />
+    <div className="grid h-full grid-cols-4 grid-rows-[1fr_1fr_0.9fr] gap-[1.4em] p-[2.4em]">
+      <div className="sk-i col-span-2 row-span-2 flex flex-col justify-end gap-[1em] rounded-[2em]! p-[3em]">
+        <L w="70%" h={3.4} x />
+        <L w="45%" h={1.2} />
       </div>
-      <S className="col-span-2 flex items-end gap-[0.8em] p-[2em]">
-        {BARRAS.slice(0, 9).map((b, i) => (
-          <div key={i} className={(i === 6 ? "sk-a" : "sk-b") + " w-full"} style={{ height: `${b}%` }} />
-        ))}
-      </S>
-      <S className="flex flex-col justify-between p-[2em]">
-        <Icono />
-        <L w="50%" h={2.6} x />
-      </S>
-      <I className="rounded-[1.6em]!" />
-      <S className="flex flex-col gap-[1em] p-[2em]">
-        <L w="60%" h={1.2} x />
-        <Parrafo lineas={2} />
-      </S>
-      <S className="col-span-2 flex items-center gap-[1.4em] p-[2em]">
-        <div className="sk-b h-[5em] w-[5em] rounded-full!" />
-        <div className="flex flex-1 flex-col gap-[0.6em]">
-          <L w="60%" h={1.1} x />
-          <L w="85%" h={0.8} />
-        </div>
-      </S>
-      <div className="sk-a flex items-center justify-center rounded-[1.6em]!">
-        <div className="h-[2.4em] w-[40%] rounded-[0.4em] bg-white/70" />
+      <div className="sk-a col-span-2 flex flex-col justify-center gap-[1em] rounded-[2em]! px-[3em]">
+        <div className="h-[2.4em] w-[60%] rounded-[0.4em] bg-white/80" />
+        <div className="h-[1em] w-[40%] rounded-[0.3em] bg-white/50" />
       </div>
+      <S className="grid place-items-center rounded-[2em]!">
+        <Icono t={6} />
+      </S>
+      <I className="rounded-[2em]!" />
+      <I className="rounded-[2em]!" />
+      <div className="sk-d col-span-3 flex items-center justify-between rounded-[2em] px-[4em]">
+        <div className="flex w-[55%] flex-col gap-[1em]">
+          <L w="90%" h={2.8} x />
+          <L w="65%" h={1} />
+        </div>
+        <A w={12} h={3.8} redondo />
+      </div>
+    </div>
+  );
+}
+
+// Imagen de borde a borde con el texto apoyado abajo a la izquierda
+export function HomeFullBleed() {
+  return (
+    <div
+      className="flex h-full flex-col justify-end gap-[1.2em] p-[5em]"
+      style={{
+        background:
+          "linear-gradient(180deg, color-mix(in srgb, var(--sk-a) 45%, #0f172a) 0%, color-mix(in srgb, var(--sk-a) 15%, #0f172a) 55%, #0f172a 100%)",
+      }}
+    >
+      <div className="h-[1em] w-[12em] rounded-[0.3em] bg-white/60" />
+      <div className="h-[4.6em] w-[58%] rounded-[0.5em] bg-white/90" />
+      <div className="h-[4.6em] w-[40%] rounded-[0.5em] bg-white/90" />
+      <div className="h-[1em] w-[46%] rounded-[0.3em] bg-white/50" />
+      <A w={14} h={4.2} redondo className="mt-[0.8em]" />
+    </div>
+  );
+}
+
+// Fotos de distinto tamaño repartidas sin simetría y el título al medio
+export function HomeAsimetrico() {
+  return (
+    <div className="relative h-full">
+      <I className="absolute top-[3em] left-[2em] h-[22em] w-[25em] rounded-none!" />
+      <I className="absolute top-[9em] right-[2em] h-[30em] w-[29em] rounded-none!" />
+      <I className="absolute bottom-0 left-[12em] h-[13em] w-[23em] rounded-none!" />
+      <div className="absolute inset-x-0 top-[24em] flex flex-col items-center gap-[1em]">
+        <L w={34} h={3} x />
+        <L w={17} h={2.4} />
+        <L w={52} h={3} x />
+        <L w={28} h={3} x />
+        <A w={8} h={0.8} className="mt-[1.4em]" />
+      </div>
+    </div>
+  );
+}
+
+const COLUMNAS_MASONRY = [
+  [13, 21, 15],
+  [20, 12, 18],
+  [11, 23, 14],
+];
+
+function Masonry() {
+  return (
+    <div className="grid grid-cols-3 gap-[1.6em]">
+      {COLUMNAS_MASONRY.map((alturas, c) => (
+        <div key={c} className="flex flex-col gap-[1.6em]">
+          {alturas.map((h, i) => (
+            <I key={i} style={{ height: `${h}em` }} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function HomeMasonry() {
+  return (
+    <div className="flex flex-col gap-[2.4em] px-[4em] pt-[3.4em]">
+      <div className="flex flex-col gap-[1.2em]">
+        <L w={26} h={3.4} x />
+        <L w={36} h={1} />
+        <S className="mt-[0.6em] flex h-[4.2em] w-[52em] items-center justify-between rounded-full! px-[1.8em]">
+          <L w={16} h={1} />
+          <A w={2.4} h={2.4} redondo />
+        </S>
+      </div>
+      <Masonry />
     </div>
   );
 }
@@ -769,7 +820,6 @@ export function PagNosotros() {
 }
 
 export function PagGaleria() {
-  const alturas = [14, 20, 11, 17, 19, 12, 16, 13];
   return (
     <div className="flex flex-col gap-[2em] p-[3em]">
       <div className="flex items-center justify-between">
@@ -781,11 +831,7 @@ export function PagGaleria() {
           ))}
         </div>
       </div>
-      <div className="columns-4 gap-[1.4em]">
-        {alturas.map((h, i) => (
-          <I key={i} className="mb-[1.4em] w-full break-inside-avoid" style={{ height: `${h}em` }} />
-        ))}
-      </div>
+      <Masonry />
     </div>
   );
 }

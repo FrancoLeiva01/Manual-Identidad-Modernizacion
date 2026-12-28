@@ -1,0 +1,130 @@
+/*
+  Demos de efectos (demos.tsx). Fuera de .ef-anda todo queda en su estado
+  final: así se ve bien en pausa, fuera de pantalla y con "reducir movimiento".
+*/
+
+/* ── Estados quietos ── */
+.ef-maquina {
+  display: inline-block;
+  width: 12ch;
+  overflow: hidden;
+  vertical-align: bottom;
+  border-right: 0.08em solid var(--sk-a);
+}
+.ef-degrade {
+  color: transparent;
+  background: linear-gradient(90deg, var(--sk-a), var(--sk-t), var(--sk-a)) 0 0 / 200% 100%;
+  background-clip: text;
+}
+.ef-colores > :nth-child(3n + 1) { color: var(--sk-a); }
+.ef-colores > :nth-child(3n + 2) { color: color-mix(in srgb, var(--sk-a) 50%, var(--sk-t)); }
+.ef-marcador { background: color-mix(in srgb, var(--sk-a) 55%, transparent); transform-origin: left; }
+.ef-separa { letter-spacing: 0.25em; margin-right: -0.25em; }
+.ef-contorno { color: transparent; -webkit-text-stroke: 0.025em var(--sk-t); }
+.ef-glitch { opacity: 0; }
+.ef-glitch-a { color: #ff2d55; }
+.ef-glitch-b { color: #00e5ff; }
+.ef-trazo { stroke-dasharray: 100; }
+.ef-volumen {
+  color: var(--sk-a);
+  text-shadow: 0.02em 0.02em 0 var(--sk-t), 0.04em 0.04em 0 var(--sk-t), 0.06em 0.06em 0 var(--sk-t), 0.08em 0.08em 0 var(--sk-t);
+}
+.ef-anillo { opacity: 0; }
+.ef-tacha { transform-origin: left; }
+.ef-mitad-a { clip-path: inset(0 0 50% 0); }
+.ef-mitad-b { clip-path: inset(50% 0 0 0); }
+.ef-fila-texto { color: var(--sk-f); }
+.ef-tilt { transform: rotateX(8deg) rotateY(-12deg); }
+.ef-foco { mask-image: radial-gradient(circle 24em at var(--x, 50%) var(--y, 50%), #000 30%, transparent); }
+.ef-subraya { transform-origin: left; }
+
+/* ── En movimiento ── */
+.ef-anda .ef-maquina { animation: ef-maquina 4s steps(12) infinite; }
+.ef-anda .ef-sube { animation: ef-sube 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.ef-anda .ef-degrade { animation: ef-degrade 4s linear infinite; }
+.ef-anda .ef-palabra { animation: ef-palabra 3.6s ease-out calc(var(--i) * 120ms) infinite backwards; }
+.ef-anda .ef-blur { animation: ef-blur 3.6s ease-out infinite; }
+.ef-anda .ef-rebote { animation: ef-rebote 2.8s calc(var(--i) * 90ms) infinite backwards; }
+.ef-anda .ef-marcador { animation: ef-crece 3.4s ease-out infinite; }
+.ef-anda .ef-rota { animation: ef-rota 5s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+.ef-anda .ef-separa { animation: ef-separa 3.6s ease-out infinite; }
+.ef-anda .ef-linea { animation: ef-crece 3.6s ease-out infinite; }
+.ef-anda .ef-relleno { animation: ef-relleno 3.8s ease-in-out infinite; }
+.ef-anda .ef-glitch-a { animation: ef-glitch 3s steps(1) infinite; }
+.ef-anda .ef-glitch-b { animation: ef-glitch 3s steps(1) infinite reverse; }
+.ef-anda .ef-ola { animation: ef-ola 1.8s ease-in-out calc(var(--i) * 110ms) infinite; }
+.ef-anda .ef-gira { animation: ef-gira 3.6s ease-out calc(var(--i) * 110ms) infinite backwards; }
+.ef-anda .ef-trazo { animation: ef-trazo 3.4s ease-out infinite; }
+.ef-anda .ef-volumen { animation: ef-volumen 3.2s ease-in-out infinite; }
+.ef-anda .ef-golpe { animation: ef-golpe 3s cubic-bezier(0.2, 1.4, 0.4, 1) infinite; }
+.ef-anda .ef-anillo { animation: ef-anillo 3s ease-out infinite; }
+.ef-anda .ef-tacha { animation: ef-crece 3.6s ease-out infinite; }
+.ef-anda .ef-reemplazo { animation: ef-reemplazo 3.6s ease-out infinite; }
+.ef-anda .ef-mitad-a { animation: ef-mitad-a 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.ef-anda .ef-mitad-b { animation: ef-mitad-b 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.ef-anda .ef-fila { animation: ef-aparece 3.6s ease infinite; }
+.ef-anda .ef-fila-texto { animation: ef-fila-texto 3.6s ease infinite; }
+.ef-anda .ef-foto { animation: ef-foto 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.ef-anda .ef-cursor-lista { animation: ef-cursor-lista 3.6s ease infinite; }
+.ef-anda .ef-iman { animation: ef-iman 3.6s ease-in-out infinite; }
+.ef-anda .ef-cursor-iman { animation: ef-cursor-iman 3.6s ease-in-out infinite; }
+.ef-anda .ef-tilt { animation: ef-tilt 5s ease-in-out infinite; }
+.ef-anda .ef-foco { animation: ef-foco 5s ease-in-out infinite; }
+.ef-anda .ef-subraya { animation: ef-subraya 3.6s ease-in-out calc(var(--i) * 500ms) infinite backwards; }
+
+/* La posición del foco tiene que ser un porcentaje para poder animarse */
+@property --x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --y { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+
+@keyframes ef-maquina { 0% { width: 0; } 45%, 100% { width: 12ch; } }
+@keyframes ef-sube { 0% { transform: translateY(110%); } 28%, 82% { transform: none; } 100% { transform: translateY(-110%); } }
+@keyframes ef-degrade { to { background-position: -200% 0; } }
+@keyframes ef-palabra { 0% { opacity: 0; transform: translateY(60%); } 18%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ef-blur { 0% { opacity: 0; filter: blur(0.5em); } 35%, 85% { opacity: 1; filter: blur(0); } 100% { opacity: 0; } }
+@keyframes ef-rebote {
+  0% { transform: translateY(-120%); opacity: 0; }
+  14% { transform: none; opacity: 1; }
+  22% { transform: translateY(-35%); }
+  30% { transform: none; }
+  35% { transform: translateY(-10%); }
+  40%, 88% { transform: none; opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes ef-crece { 0% { transform: scaleX(0); } 30%, 88% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes ef-rota {
+  0%, 22% { transform: none; }
+  33%, 55% { transform: translateY(-25%); }
+  66%, 88% { transform: translateY(-50%); }
+  100% { transform: translateY(-75%); }
+}
+@keyframes ef-separa { 0% { letter-spacing: -0.2em; opacity: 0; } 35%, 88% { letter-spacing: 0.25em; opacity: 1; } 100% { opacity: 0; } }
+@keyframes ef-relleno { 0%, 8% { clip-path: inset(0 100% 0 0); } 50%, 85% { clip-path: inset(0); } 100% { clip-path: inset(0 0 0 100%); } }
+@keyframes ef-glitch {
+  0%, 100% { opacity: 0; }
+  4% { opacity: 0.9; transform: translate(-0.05em, 0.02em); }
+  8% { opacity: 0.9; transform: translate(0.06em, -0.02em); }
+  12% { opacity: 0; }
+}
+@keyframes ef-ola { 50% { transform: translateY(-22%); } }
+@keyframes ef-gira { 0% { transform: rotateX(90deg); opacity: 0; } 18%, 86% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes ef-trazo { 0% { stroke-dashoffset: 100; } 45%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { opacity: 0; } }
+@keyframes ef-volumen { 0%, 100% { text-shadow: 0 0 0 var(--sk-t), 0 0 0 var(--sk-t), 0 0 0 var(--sk-t), 0 0 0 var(--sk-t); transform: translate(0.08em, 0.08em); } }
+@keyframes ef-golpe { 0% { transform: scale(2.6); opacity: 0; } 18%, 88% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes ef-anillo { 0%, 12% { transform: scale(0.3); opacity: 0; } 18% { opacity: 0.8; } 50%, 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes ef-reemplazo { 0%, 28% { transform: translateY(40%); opacity: 0; } 45%, 88% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes ef-mitad-a { 0% { transform: translateX(-60%); opacity: 0; } 32%, 86% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes ef-mitad-b { 0% { transform: translateX(60%); opacity: 0; } 32%, 86% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes ef-aparece { 0%, 18% { opacity: 0; } 28%, 82% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes ef-fila-texto { 0%, 18%, 95%, 100% { color: var(--sk-t); } 28%, 82% { color: var(--sk-f); } }
+@keyframes ef-foto { 0%, 18% { opacity: 0; transform: scale(0.7) rotate(-6deg); } 38%, 82% { opacity: 1; transform: rotate(4deg); } 95%, 100% { opacity: 0; transform: scale(0.8); } }
+@keyframes ef-cursor-lista { 0%, 100% { transform: translate(14em, 26em); } 25%, 80% { transform: none; } }
+@keyframes ef-iman { 0%, 20%, 80%, 100% { transform: none; } 40%, 60% { transform: translate(4em, 3em); } }
+@keyframes ef-cursor-iman { 0%, 100% { transform: translate(24em, 16em); } 35%, 65% { transform: translate(5em, 3em); } }
+@keyframes ef-tilt { 0%, 100% { transform: rotateX(8deg) rotateY(-12deg); } 50% { transform: rotateX(-8deg) rotateY(12deg); } }
+@keyframes ef-foco { 0%, 100% { --x: 15%; --y: 25%; } 30% { --x: 85%; --y: 20%; } 60% { --x: 60%; --y: 80%; } 80% { --x: 15%; --y: 75%; } }
+@keyframes ef-subraya {
+  0% { transform: scaleX(0); transform-origin: left; }
+  25%, 60% { transform: none; transform-origin: left; }
+  61% { transform: none; transform-origin: right; }
+  85%, 100% { transform: scaleX(0); transform-origin: right; }
+}

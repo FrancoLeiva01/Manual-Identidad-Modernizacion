@@ -1,5 +1,8 @@
 import { conceptoPaleta, paletas } from "./paletas";
 import { funcionalidades, libPara, usoRecurso } from "./extras";
+import { todosLosEfectos } from "./efectos";
+import { seccionTaste } from "./taste";
+import { seccionPersonalidad } from "./personalidades";
 import {
   buscarEsqueleto,
   footers,
@@ -16,7 +19,7 @@ import {
 // Lo que cada uno va eligiendo para su página y cómo se convierte en un
 // prompt para la IA. Las opciones del stack se editan acá abajo.
 
-export type Parte = "paleta" | "home" | "navbar" | "sidebar" | "footer" | "menuMovil";
+export type Parte = "paleta" | "personalidad" | "home" | "navbar" | "sidebar" | "footer" | "menuMovil";
 
 export interface RutaExtra {
   id: string;
@@ -31,6 +34,8 @@ export interface Pedido {
   descripcion: string;
   tipoSitio: "publico" | "interno";
   paleta: string | null;
+  // id de src/content/personalidades.ts
+  personalidad: string | null;
   home: string | null;
   navbar: string | null;
   sidebar: string | null;
@@ -47,6 +52,10 @@ export interface Pedido {
   recursos: string[];
   // ids de src/content/extras.ts
   funciones: string[];
+  // ids de src/content/efectos.ts
+  efectos: string[];
+  // Sumar la taste skill al prompt (src/content/taste.ts)
+  taste: boolean;
   // Texto libre: "también necesito…"
   extra: string;
 }
@@ -145,6 +154,7 @@ export const PEDIDO_INICIAL: Pedido = {
   descripcion: "",
   tipoSitio: "publico",
   paleta: null,
+  personalidad: null,
   home: null,
   navbar: null,
   sidebar: null,
@@ -159,6 +169,8 @@ export const PEDIDO_INICIAL: Pedido = {
   modoOscuro: false,
   recursos: [],
   funciones: [],
+  efectos: [],
+  taste: true,
   extra: "",
 };
 
@@ -183,7 +195,23 @@ function seccionFunciones(p: Pedido, framework: string) {
   ];
 }
 
-export const listaDe: Record<Exclude<Parte, "paleta">, Esqueleto[]> = {
+export const efectosDe = (p: Pedido) => todosLosEfectos.filter((e) => p.efectos.includes(e.id));
+
+function seccionEfectos(p: Pedido) {
+  const elegidos = efectosDe(p);
+  if (!elegidos.length) return [];
+  return [
+    `## Efectos`,
+    ...elegidos.map((e) => `- ${e.nombre}: ${e.prompt}.`),
+    `- Usá cada efecto en un solo lugar, donde más sume, y nunca dos en la misma pantalla.`,
+    `- Los textos animados se tienen que poder leer con lector de pantalla (el texto completo en aria-label y las letras sueltas con aria-hidden).`,
+    `- Con prefers-reduced-motion, todo aparece directo en su estado final. Los efectos de mouse también tienen que funcionar con foco de teclado, y en pantallas táctiles el contenido se ve sin depender del hover.`,
+    `- Hacelos con CSS (transform, opacity, clip-path) y JS propio; sumá una librería solo si el stack ya la incluye.`,
+    ``,
+  ];
+}
+
+export const listaDe: Record<Exclude<Parte, "paleta" | "personalidad">, Esqueleto[]> = {
   home: homes,
   navbar: navbars,
   sidebar: sidebars,
@@ -194,9 +222,9 @@ export const listaDe: Record<Exclude<Parte, "paleta">, Esqueleto[]> = {
 export const paletaDe = (p: Pedido) => paletas.find((x) => x.nombre === p.paleta);
 
 // Cuántas partes ya están decididas ("ninguno" también cuenta)
-export const TOTAL_PARTES = 6;
+export const TOTAL_PARTES = 7;
 export function cantidadElegida(p: Pedido) {
-  return [p.paleta, p.home, p.navbar, p.sidebar, p.footer, p.menuMovil].filter(Boolean).length;
+  return [p.paleta, p.personalidad, p.home, p.navbar, p.sidebar, p.footer, p.menuMovil].filter(Boolean).length;
 }
 
 export function slug(texto: string) {
@@ -237,6 +265,8 @@ function estructura(p: Pedido) {
   if (nav) partes.push("navbar arriba a todo el ancho");
   if (side) partes.push(nav ? "sidebar a la izquierda, debajo de la navbar" : "sidebar a la izquierda de alto completo");
   partes.push(side ? "el contenido de cada página a la derecha" : "el contenido de cada página al centro con un ancho máximo cómodo");
+  // Layouts cuya primera pantalla ocupa todo el ancho
+  if (p.home === "full-bleed" || p.home === "hero-dividido") partes[partes.length - 1] += " (salvo la primera pantalla del Home, que lo ocupa de borde a borde)";
   if (foot) partes.push(side ? "y el footer al final del contenido" : "y el footer al final");
   return `Estructura: ${partes.join(", ")}. Todo eso va en un Layout compartido; cada página solo cambia el contenido.`;
 }
@@ -274,16 +304,18 @@ export function generarPrompt(p: Pedido) {
     `- Estilos: ${nombreDe(estilos, p.estilos).prompt}.`,
     `- Rutas: ${fw.router}.`,
     `- Íconos: ${fw.iconos}, un solo set en todo el sitio.`,
-    `- Animaciones: ${nombreDe(animaciones, p.animaciones).prompt}.`,
+    `- Animaciones: ${nombreDe(animaciones, p.animaciones).prompt}${efectosDe(p).length ? ". Aparte van los de la sección Efectos" : ""}.`,
     p.modoOscuro
       ? `- Modo oscuro: sí, con un botón en la navegación que recuerde la elección (localStorage) y arranque según la preferencia del sistema. Definí los colores oscuros derivados de la misma paleta.`
       : `- Modo oscuro: no, solo modo claro.`,
     ``,
+    ...(p.taste ? seccionTaste(p.tipoSitio === "interno") : []),
     `## Estilo visual`,
     paleta
       ? conceptoPaleta(paleta)
       : `Todavía no elegí paleta: proponé una de 3 colores con la regla 60 · 30 · 10 (fondo 60%, texto 30%, acento 10%) que le quede bien al tema, y usala en todo el sitio.`,
     ``,
+    ...seccionPersonalidad(p.personalidad),
     `## Layout común`,
     estructura(p),
     lineaParte("Navbar", navbars, p.navbar),
@@ -294,6 +326,7 @@ export function generarPrompt(p: Pedido) {
     `## Páginas (${rutas.length})`,
     ...rutas,
     ``,
+    ...seccionEfectos(p),
     ...seccionRecursos(p),
     ...seccionFunciones(p, fw.id),
     `## Cómo entregarlo`,

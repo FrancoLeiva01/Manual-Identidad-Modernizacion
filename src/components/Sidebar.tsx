@@ -19,6 +19,7 @@ import {
   Shapes,
   PanelLeftClose,
   PanelLeftOpen,
+  WandSparkles,
   X,
 } from "lucide-react";
 // import { proyectos } from "../content/proyectos";
@@ -58,6 +59,7 @@ const CAJA_HERRAMIENTAS = [
         icono: LayoutTemplate,
         color: "#10b981",
       },
+      { to: "/efectos", nombre: "Efectos", icono: WandSparkles, color: "#e11d48" },
     ],
   },
   {
