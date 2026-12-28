@@ -12,6 +12,7 @@ export function Layouts() {
   return (
     <SeccionLayout
       titulo="Layouts"
+      ejemplo={{ src: "/cardsHome/homes.jpg", alt: "Ejemplo de home con foto a pantalla completa, título centrado y botón" }}
       descripcion="Esqueletos de páginas para arrancar: elegí cómo es tu Home, sumá otras páginas como rutas y llevate todo en un prompt desde Crear +."
     >
       <div className="flex flex-col gap-2">

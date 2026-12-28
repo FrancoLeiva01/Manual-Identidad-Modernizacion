@@ -7,12 +7,15 @@ import { FondoFoto } from "./home/fondoFoto";
 interface SeccionLayoutProps {
   titulo: string;
   descripcion: string;
+  // Imagen de ejemplo que acompaña al título
+  ejemplo?: { src: string; alt: string };
   children?: ReactNode;
 }
 
 export function SeccionLayout({
   titulo,
   descripcion,
+  ejemplo,
   children,
 }: SeccionLayoutProps) {
   return (
@@ -29,14 +32,29 @@ export function SeccionLayout({
           <ArrowLeft size={16} /> Volver al inicio
         </Link>
 
-        <section className="mb-6 max-w-3xl">
-          <div className="mb-6 h-1 w-16 rounded-full bg-marca" />
-          <h1 className="text-4xl font-black uppercase leading-[0.9] text-sobre-fondo dark:drop-shadow-lg sm:text-5xl md:text-7xl">
-            {titulo}
-          </h1>
-          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed font-medium text-sobre-fondo-suave">
-            {descripcion}
-          </p>
+        <section
+          className={
+            ejemplo
+              ? "mb-10 grid items-center gap-8 xl:grid-cols-2"
+              : "mb-6 max-w-3xl"
+          }
+        >
+          <div>
+            <div className="mb-6 h-1 w-16 rounded-full bg-marca" />
+            <h1 className="text-4xl font-black uppercase leading-[0.9] text-sobre-fondo dark:drop-shadow-lg sm:text-5xl md:text-7xl">
+              {titulo}
+            </h1>
+            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed font-medium text-sobre-fondo-suave">
+              {descripcion}
+            </p>
+          </div>
+          {ejemplo && (
+            <img
+              src={ejemplo.src}
+              alt={ejemplo.alt}
+              className="max-h-96 max-w-full rounded-xl border border-sobre-fondo-borde shadow-lg xl:justify-self-end"
+            />
+          )}
         </section>
 
         {children ?? (

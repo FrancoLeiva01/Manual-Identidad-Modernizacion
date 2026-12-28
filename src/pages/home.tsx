@@ -26,6 +26,34 @@ interface Seccion {
   tinte: string;
 }
 
+// Botones con imagen a las secciones de componentes
+const secciones: Seccion[] = [
+  {
+    titulo: "Footers",
+    url: "/footers",
+    img: "/cardsHome/footers.png",
+    tinte: "bg-orange-600/55 group-hover:bg-orange-600/40",
+  },
+  {
+    titulo: "Navbars",
+    url: "/navbars",
+    img: "/cardsHome/navbars.png",
+    tinte: "bg-sky-600/55 group-hover:bg-sky-600/40",
+  },
+  {
+    titulo: "Sidebars",
+    url: "/sidebars",
+    img: "/cardsHome/sidebars.avif",
+    tinte: "bg-purple-600/55 group-hover:bg-purple-600/40",
+  },
+  {
+    titulo: "Homes",
+    url: "/layouts",
+    img: "/cardsHome/homes.jpg",
+    tinte: "bg-emerald-600/55 group-hover:bg-emerald-600/40",
+  },
+];
+
 const guias = [
   {
     titulo: "Sistemas internos",
@@ -145,8 +173,15 @@ export function Home() {
 
         {/* INFO */}
         <section className="mt-8 grid gap-8 md:mt-10 xl:grid-cols-[1fr_320px] border border-sobre-fondo-borde rounded-xl bg-panel-vidrio p-5 sm:p-8 md:p-12">
-          {/* Kit UI (paletas, layouts, navbars, etc. están en la Caja de herramientas del sidebar) */}
-          <div className="flex flex-col">
+          <div className="flex flex-col gap-4">
+            {/* Secciones de componentes */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              {secciones.map((s) => (
+                <TarjetaSeccion key={s.titulo} seccion={s} />
+              ))}
+            </div>
+
+            {/* Kit UI: ocupa todo el ancho debajo de las secciones */}
             <Link
               to="/ui"
               className="group relative flex min-h-56 flex-1 items-end gap-4 overflow-hidden rounded-xl p-6 shadow-md focus-visible:outline-2 focus-visible:outline-white sm:p-8"

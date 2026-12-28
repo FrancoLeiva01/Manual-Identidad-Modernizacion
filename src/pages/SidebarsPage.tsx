@@ -11,6 +11,7 @@ export function Sidebars() {
   return (
     <SeccionLayout
       titulo="Sidebars"
+      ejemplo={{ src: "/cardsHome/sidebars.avif", alt: "Ejemplo de sidebars" }}
       descripcion="Sidebars flotantes y con bordes redondeados, listos para reutilizar. Copiá el código y pegalo en tu proyecto."
     >
       <div className="flex flex-col gap-2">

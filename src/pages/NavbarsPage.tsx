@@ -11,6 +11,7 @@ export function Navbars() {
   return (
     <SeccionLayout
       titulo="Navbars"
+      ejemplo={{ src: "/cardsHome/navbars.png", alt: "Ejemplos de navbars de sitios conocidos, con la altura de cada una en píxeles" }}
       descripcion="Barras de navegación listas para reutilizar. Copiá el código y pegalo en tu proyecto."
     >
       <div className="flex flex-col gap-2">

@@ -12,6 +12,7 @@ export function Footers() {
   return (
     <SeccionLayout
       titulo="Footers"
+      ejemplo={{ src: "/cardsHome/footers.png", alt: "Ejemplo de footer ilustrado con montañas y tres columnas de links" }}
       descripcion="Footers listos para reutilizar. Copiá el código y pegalo en tu proyecto."
     >
       <div className="flex flex-col gap-2">
