@@ -1,4 +1,4 @@
-import type { Paso } from "../../content/tecnologias";
+import type { Paso } from "../../content/recursos";
 import { CodeBlockColapsable } from "../proyectoPage/codeBlockColapsable";
 import { PromptIA } from "./PromptIA";
 import { TextoRico } from "./TextoRico";

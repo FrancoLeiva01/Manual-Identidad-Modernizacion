@@ -36,6 +36,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Hero centrado: una etiqueta chica arriba, título grande en dos líneas, una bajada de dos líneas, botón principal (acento) y uno secundario. Debajo, una fila de 3 cards iguales con ícono, título corto y dos líneas de texto.",
     Vista: V.HomeHeroCentrado,
+    foto: "/layouts/hero-centrado.webp",
   },
   {
     id: "hero-dividido",
@@ -45,8 +46,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Split screen (split screen layout: image left, copy right): la primera pantalla partida en dos mitades iguales de alto completo. A la izquierda, una imagen o ilustración grande que ocupa toda su mitad; a la derecha, centrado en vertical, un título de dos líneas, una bajada corta y dos botones apilados del mismo ancho (el principal en acento, el secundario solo con borde). En celular se apilan: primero el texto con los botones, después la imagen.",
     Vista: V.HomeHeroDividido,
-    foto: "/layouts/split-screen.jpg",
-    fotoLado: "right",
+    foto: "/layouts/split-screen.webp",
   },
   {
     id: "portal",
@@ -56,6 +56,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Portal de servicios: una banda ancha en el color de texto (bloque invertido) con título centrado, bajada y un buscador grande con botón de acento. Debajo, una grilla de 6 categorías (ícono + nombre + una línea) y una fila de 3 novedades con miniatura a la izquierda y título + resumen.",
     Vista: V.HomePortal,
+    foto: "/layouts/portal.webp",
   },
   {
     id: "full-bleed",
@@ -65,8 +66,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Hero full bleed (full-bleed hero image, edge to edge, copy bottom-left): una sola foto de muy buena calidad que ocupa toda la primera pantalla, de borde a borde, sin márgenes ni bordes redondeados. Abajo a la izquierda, sobre un degradé oscuro suave que asegure el contraste: una etiqueta chica, un título grande de dos líneas, una bajada de una línea y un botón. La navbar va transparente encima de la foto y toma fondo al hacer scroll. El resto del contenido recién aparece al bajar.",
     Vista: V.HomeFullBleed,
-    foto: "/layouts/full-bleed.jpg",
-    fotoLado: "left",
+    foto: "/layouts/full-bleed.webp",
   },
   {
     id: "editorial-asimetrico",
@@ -76,7 +76,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Editorial asimétrico (asymmetric editorial layout, offset images, generous white space): composición de revista sobre un fondo liso. Un título en mayúsculas de 3 o 4 líneas en el centro, con una de las líneas en itálica, y tres fotos de tamaños distintos ubicadas a propósito fuera de eje: una arriba a la izquierda, una más alta a la derecha que el título apenas pisa y una abajo que se corta con el borde de la pantalla. Fotos sin bordes redondeados, mucho espacio vacío y un link subrayado como única acción. Armalo con CSS Grid (no con posiciones absolutas sueltas) y en celular pasalo a una columna alternando fotos anchas y angostas.",
     Vista: V.HomeAsimetrico,
-    foto: "/layouts/editorial-asimetrico.jpg",
+    foto: "/layouts/editorial-asimetrico.webp",
   },
   {
     id: "masonry",
@@ -86,8 +86,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Masonry (masonry grid, columns of images with different heights): arriba, título, una línea de texto y un buscador ancho tipo pastilla; debajo, tres columnas de imágenes de distintas alturas que se apilan como ladrillos, con la misma separación en horizontal y vertical y sin recortar las fotos. Al pasar el mouse, cada foto muestra su título y autor. Dos columnas en tablet y una en celular; reservá el alto de cada imagen para que la página no salte al cargar.",
     Vista: V.HomeMasonry,
-    foto: "/layouts/masonry.jpg",
-    fotoLado: "left",
+    foto: "/layouts/masonry.webp",
   },
   {
     id: "editorial",
@@ -97,6 +96,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Home editorial tipo diario: a la izquierda (2/3) una nota destacada con imagen grande, etiqueta de sección en el acento, título y bajada; a la derecha (1/3) una lista de 4 notas con miniatura, sección y título separadas por divisores. Debajo, una grilla de 4 notas con imagen y título.",
     Vista: V.HomeEditorial,
+    foto: "/layouts/diario.webp",
   },
   {
     id: "bento",
@@ -106,7 +106,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Bento grid (bento grid layout, rounded cards of different sizes): una grilla de 4 columnas donde las cards encastran sin dejar huecos. Una grande (2x2) con imagen y título, una ancha en el color de acento con un mensaje corto, dos chicas (un ícono o dato, y una imagen) y abajo una imagen chica al lado de una card ancha oscura con título y botón. Todas con el mismo radio y la misma separación, una sola idea por card y fondos distintos entre vecinas. En tablet pasa a 2 columnas y en celular a una.",
     Vista: V.HomeBento,
-    foto: "/layouts/bento.jpg",
+    foto: "/layouts/bento.webp",
   },
   {
     id: "dashboard",
@@ -116,6 +116,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Dashboard: título con subtítulo y botón de acción a la derecha; una fila de 4 indicadores (etiqueta, número grande, barrita de progreso en el acento); debajo, un gráfico de barras (2/3 del ancho, una barra destacada en acento) y al costado una lista de actividad reciente con avatar, texto y fecha.",
     Vista: V.HomeDashboard,
+    foto: "/layouts/dashboard.webp",
   },
   {
     id: "accesos",
@@ -125,6 +126,7 @@ export const homes: Esqueleto[] = [
     prompt:
       "Inicio de sistema interno: saludo con el nombre del usuario y la fecha; a la izquierda una grilla de 8 accesos rápidos (ícono, nombre y una línea de ayuda); a la derecha una card de avisos con 4 ítems marcados con una barrita de color (el más nuevo en acento).",
     Vista: V.HomeAccesos,
+    foto: "/layouts/accesos.webp",
   },
 ];
 
@@ -324,8 +326,7 @@ export const paginas: Esqueleto[] = [
     prompt:
       "Galería masonry (masonry grid, columns of images with different heights): título con filtros tipo pastilla (el activo en acento) y tres columnas de imágenes de distintas alturas que se apilan como ladrillos, sin recortarlas y con la misma separación en los dos sentidos. Al tocar una se abre en grande, con flechas, y se cierra con Escape. Dos columnas en tablet y una en celular.",
     Vista: V.PagGaleria,
-    foto: "/layouts/masonry.jpg",
-    fotoLado: "left",
+    foto: "/layouts/masonry.webp",
   },
   {
     id: "faq",

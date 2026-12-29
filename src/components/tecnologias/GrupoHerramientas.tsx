@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
-import type { Herramienta } from "../../content/tecnologias";
+import type { Herramienta } from "../../content/recursos";
 import { vistasHerramientas } from "./mapaHerramientas";
 import { TituloBloque } from "./piezas";
 

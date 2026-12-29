@@ -33,7 +33,7 @@ export function Galeria({ lista, destino }: { lista: Esqueleto[]; destino: Desti
           "grid gap-4 " +
           (lista[0]?.movil
             ? "grid-cols-2 md:grid-cols-3 2xl:grid-cols-4"
-            : "sm:grid-cols-2 2xl:grid-cols-3")
+            : "sm:grid-cols-2")
         }
       >
         {lista.map((e) => (

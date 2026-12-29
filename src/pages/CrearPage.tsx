@@ -601,7 +601,7 @@ function PasoEsqueleto({
       hecho={!!pedido[parte]}
       link={link}
     >
-      <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
+      <div className={"grid gap-2 sm:gap-3 " + (parte === "home" ? "sm:grid-cols-2" : "grid-cols-2 xl:grid-cols-3")}>
         {listaDe[parte].map((e) => (
           <Ficha
             key={e.id}

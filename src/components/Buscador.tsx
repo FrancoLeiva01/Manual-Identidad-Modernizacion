@@ -3,13 +3,11 @@ import {
   useMemo,
   useRef,
   useState,
+  type ComponentType,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { LayoutTemplate, Search, X } from "lucide-react";
-import { proyectos, type Proyecto } from "../content/proyectos";
-import { tecnologias } from "../content/tecnologias";
-import { cursosTesting } from "../content/testing";
 
 // Secciones de componentes que también aparecen en la búsqueda
 const secciones = [
@@ -22,14 +20,13 @@ const secciones = [
   { titulo: "Navbars", url: "/navbars", detalle: "Caja de herramientas" },
   { titulo: "Sidebars", url: "/sidebars", detalle: "Caja de herramientas" },
   { titulo: "Kit UI", url: "/ui", detalle: "Botones, formularios, alertas y más" },
-  { titulo: "Tecnologías", url: "/tecnologias", detalle: "Guías y herramientas" },
 ];
 
 interface Resultado {
   titulo: string;
   detalle: string;
   url: string;
-  icono: Proyecto["icono"];
+  icono: ComponentType<{ size?: number; className?: string }>;
   // Todo el texto por el que se puede encontrar este resultado
   texto: string;
 }
@@ -42,61 +39,11 @@ function normalizar(s: string) {
     .replace(/[̀-ͯ]/g, "");
 }
 
-const indice: Resultado[] = [
-  ...proyectos.map((p) => ({
-    titulo: p.nombre,
-    detalle: `${p.expediente} · ${p.estado}`,
-    url: `/expediente/${p.id}`,
-    icono: p.icono,
-    texto: normalizar(
-      [
-        p.nombre,
-        p.expediente,
-        p.estado,
-        ...p.stack,
-        ...p.componentes,
-        ...p.equipo.map((m) => m.nombre),
-      ].join(" "),
-    ),
-  })),
-  ...tecnologias.map((t) => ({
-    titulo: t.nombre,
-    detalle: `${t.categoria === "despliegue" ? "Despliegue" : "Tecnología"} · ${t.resumen}`,
-    url: `/tecnologias/${t.id}`,
-    icono: t.icono,
-    texto: normalizar(
-      [
-        t.nombre,
-        t.categoria === "despliegue"
-          ? "despliegue deploy subir publicar hosting guia tutorial"
-          : "tecnologia guia tutorial",
-        t.resumen,
-        t.idealPara,
-        ...t.pasos.map((p) => p.titulo),
-        ...(t.herramientas ?? []).flatMap((g) => [g.grupo, ...g.items.map((h) => h.nombre)]),
-      ].join(" "),
-    ),
-  })),
-  ...cursosTesting.map((c) => ({
-    titulo: c.nombre,
-    detalle: "Testing · Principios, tester y QA, proceso de pruebas",
-    url: `/testing/${c.id}`,
-    icono: c.icono,
-    texto: normalizar(
-      [
-        c.nombre,
-        "testing qa calidad tester pruebas test",
-        c.resumen,
-        ...c.temas.map((t) => t.titulo),
-      ].join(" "),
-    ),
-  })),
-  ...secciones.map((s) => ({
-    ...s,
-    icono: LayoutTemplate,
-    texto: normalizar(`${s.titulo} ${s.detalle}`),
-  })),
-];
+const indice: Resultado[] = secciones.map((s) => ({
+  ...s,
+  icono: LayoutTemplate,
+  texto: normalizar(`${s.titulo} ${s.detalle}`),
+}));
 
 export function Buscador() {
   const [consulta, setConsulta] = useState("");
@@ -180,7 +127,7 @@ export function Buscador() {
             }}
             onFocus={() => setAbierto(true)}
             onKeyDown={onKeyDown}
-            placeholder="Buscar proyectos, componentes, personas…"
+            placeholder="Buscar paletas, layouts, componentes…"
             aria-label="Buscar en el manual"
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-white/65 [&::-webkit-search-cancel-button]:hidden"
           />

@@ -2,13 +2,10 @@ import {
   useState,
   type ComponentType,
   type CSSProperties,
-  type ReactNode,
 } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import {
-  ChevronDown,
   ChevronRight,
-  // FolderKanban, (vuelve cuando se descomente la sección Proyectos)
   LayoutTemplate,
   Menu,
   Palette,
@@ -22,24 +19,11 @@ import {
   WandSparkles,
   X,
 } from "lucide-react";
-// import { proyectos } from "../content/proyectos";
-import { categorias, tecnologias } from "../content/tecnologias";
-import { cursosTesting } from "../content/testing";
 import { usePedido } from "../context/pedido";
 import { TOTAL_PARTES } from "../content/pedido";
 
-type SeccionId = "caja" | "proyectos" | "tecnologias";
-type Abiertas = Record<SeccionId, boolean>;
-
 const CAJA =
   "flex flex-col gap-0.5 rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-white/10 dark:bg-white/5";
-
-// Proyectos y Tecnologías arrancan siempre plegados (solo se abren con click); Caja, abierta.
-const ABIERTAS_INICIALES: Abiertas = {
-  caja: true,
-  proyectos: false,
-  tecnologias: false,
-};
 
 // Caja de herramientas: lo que se usa para armar una página (y Crear +)
 const CAJA_HERRAMIENTAS = [
@@ -81,7 +65,6 @@ const CAJA_HERRAMIENTAS = [
     ],
   },
 ];
-const RUTAS_CAJA = CAJA_HERRAMIENTAS.flatMap((g) => g.items.map((i) => i.to));
 
 // Cambiá estas rutas por los logos que correspondan
 const LOGO_CLARO = "/-Isologotipo_Catamarca Capital.png";
@@ -93,21 +76,7 @@ export function Sidebar() {
   const mini = colapsado && !abierto;
   const cerrar = () => setAbierto(false);
 
-  const [abiertas, setAbiertas] = useState<Abiertas>(ABIERTAS_INICIALES);
-  const { pathname } = useLocation();
   const { elegidas } = usePedido();
-
-  function alternar(id: SeccionId) {
-    setAbiertas((a) => ({ ...a, [id]: !a[id] }));
-  }
-
-  const [rutaPrevia, setRutaPrevia] = useState(pathname);
-  if (pathname !== rutaPrevia) {
-    setRutaPrevia(pathname);
-    if (RUTAS_CAJA.includes(pathname) && !abiertas.caja) {
-      setAbiertas({ ...abiertas, caja: true });
-    }
-  }
 
   return (
     <>
@@ -230,20 +199,19 @@ export function Sidebar() {
             </NavLink>
           </div>
 
-          {/* NAV: secciones plegables (Caja / Proyectos / Tecnologías) */}
+          {/* NAV: caja de herramientas, siempre a la vista */}
           <nav
             className={
               "flex flex-1 flex-col overflow-y-auto px-3 pb-2 " +
               (mini ? "gap-4" : "gap-1")
             }
           >
-            <Seccion
-              titulo="Caja de herramientas"
-              cantidad={RUTAS_CAJA.length}
-              abierta={abiertas.caja}
-              onToggle={() => alternar("caja")}
-              mini={mini}
-            >
+            {!mini && (
+              <h2 className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.12em] text-texto">
+                Caja de herramientas
+              </h2>
+            )}
+            <div className={"flex flex-col gap-1" + (mini ? "" : " pb-1")}>
               {CAJA_HERRAMIENTAS.map((g) => (
                 <div
                   key={g.grupo}
@@ -271,100 +239,7 @@ export function Sidebar() {
                   </div>
                 </div>
               ))}
-            </Seccion>
-
-            {/* <Seccion
-              titulo="Proyectos"
-              cantidad={proyectos.length}
-              abierta={abiertas.proyectos}
-              onToggle={() => alternar("proyectos")}
-              mini={mini}
-              // Colapsado: un solo ícono en vez de los 14, así no aparece scroll
-              iconoMini={FolderKanban}
-              activaMini={pathname.startsWith("/expediente")}
-              onExpandir={() => {
-                setColapsado(false);
-                setAbiertas((a) => ({ ...a, proyectos: true }));
-              }}
-            >
-              <div className={mini ? "contents" : CAJA}>
-                {proyectos.map((p) => (
-                  <ItemNav
-                    key={p.id}
-                    to={`/expediente/${p.id}`}
-                    icono={p.icono}
-                    nombre={p.nombre}
-                    title={mini ? p.nombre : p.expediente}
-                    mini={mini}
-                    compacto
-                    onClick={cerrar}
-                  />
-                ))}
-              </div>
-            </Seccion> */}
-
-            <Seccion
-              titulo="Tecnologías"
-              cantidad={tecnologias.length + cursosTesting.length}
-              abierta={abiertas.tecnologias}
-              onToggle={() => alternar("tecnologias")}
-              mini={mini}
-            >
-              {/* Subdivisión por categoría: rótulo + caja propia con sus items */}
-              {categorias.map((cat) => (
-                <div
-                  key={cat.id}
-                  className={mini ? "flex flex-col gap-1" : "mt-1 first:mt-0"}
-                >
-                  {!mini && (
-                    <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-wider text-texto-suave">
-                      {cat.nombre}
-                    </p>
-                  )}
-                  <div className={mini ? "contents" : CAJA}>
-                    {tecnologias
-                      .filter((t) => t.categoria === cat.id)
-                      .map((t) => (
-                        <ItemNav
-                          key={t.id}
-                          to={`/tecnologias/${t.id}`}
-                          icono={t.icono}
-                          color={t.color}
-                          nombre={t.nombreCorto ?? t.nombre}
-                          title={t.nombre}
-                          mini={mini}
-                          compacto
-                          onClick={cerrar}
-                        />
-                      ))}
-                  </div>
-                </div>
-              ))}
-
-              {/* Testing: mismo formato que las categorías, pero con páginas propias */}
-              <div className={mini ? "flex flex-col gap-1" : "mt-1"}>
-                {!mini && (
-                  <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-wider text-texto-suave">
-                    Testing
-                  </p>
-                )}
-                <div className={mini ? "contents" : CAJA}>
-                  {cursosTesting.map((c) => (
-                    <ItemNav
-                      key={c.id}
-                      to={`/testing/${c.id}`}
-                      icono={c.icono}
-                      color={c.color}
-                      nombre={c.nombre}
-                      title={c.nombre}
-                      mini={mini}
-                      compacto
-                      onClick={cerrar}
-                    />
-                  ))}
-                </div>
-              </div>
-            </Seccion>
+            </div>
           </nav>
 
           {/* FOOTER: card tipo "usuario" */}
@@ -395,105 +270,6 @@ export function Sidebar() {
         </aside>
       </div>
     </>
-  );
-}
-
-// ─── Sección plegable con título en mayúsculas ───────────────────────────
-function Seccion({
-  titulo,
-  cantidad,
-  abierta,
-  onToggle,
-  mini,
-  iconoMini: IconoMini,
-  activaMini = false,
-  onExpandir,
-  children,
-}: {
-  titulo: string;
-  cantidad: number;
-  abierta: boolean;
-  onToggle: () => void;
-  mini: boolean;
-  // Si se pasa, colapsado se muestra solo este ícono; al tocarlo se expande el sidebar
-  iconoMini?: ComponentType<{ size?: number; className?: string }>;
-  activaMini?: boolean;
-  onExpandir?: () => void;
-  children: ReactNode;
-}) {
-  if (mini && IconoMini) {
-    return (
-      <div className="border-t border-white/30 pt-3 first:border-t-0 first:pt-0">
-        <button
-          type="button"
-          onClick={onExpandir}
-          title={`${titulo} (${cantidad})`}
-          aria-label={`Ver ${titulo.toLowerCase()}`}
-          className={
-            "relative flex w-full justify-center rounded-lg py-2.5 transition-colors cursor-pointer " +
-            (activaMini
-              ? "bg-activo text-activo-texto"
-              : "text-texto hover:bg-hover")
-          }
-        >
-          <IconoMini size={20} />
-          <span className="absolute top-1 right-2 rounded-full bg-marca px-1 text-[9px] font-bold leading-tight text-white">
-            {cantidad}
-          </span>
-        </button>
-      </div>
-    );
-  }
-
-  // Colapsado (solo íconos): las secciones se separan con una línea y siempre se ven
-  if (mini) {
-    return (
-      <div className="flex flex-col gap-1 border-t border-slate-800/30 pt-3 first:border-t-0 first:pt-0">
-        {children}
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={abierta}
-        className="group mb-2 flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-3 text-left shadow-sm transition-colors hover:border-slate-300 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/25 cursor-pointer"
-      >
-        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-texto">
-          {titulo}
-        </span>
-        <span className="rounded-full bg-hover px-1.5 text-[10px] font-semibold text-texto-suave">
-          {cantidad}
-        </span>
-        <ChevronDown
-          size={14}
-          className={
-            "ml-auto text-texto-suave transition-transform duration-200 " +
-            (abierta ? "" : "-rotate-90")
-          }
-        />
-      </button>
-      {/* grid-rows 0fr → 1fr anima la altura sin tener que medirla */}
-      <div
-        className={
-          "grid transition-[grid-template-rows] duration-300 " +
-          (abierta ? "grid-rows-[1fr]" : "grid-rows-[0fr]")
-        }
-      >
-        <div
-          className={
-            "flex min-h-0 flex-col gap-1 overflow-hidden px-px " +
-            (abierta ? "pb-1" : "")
-          }
-          inert={!abierta}
-        >
-          {children}
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -535,7 +311,7 @@ function ItemNav({
     >
       {({ isActive }) => (
         <>
-          {/* Las tecnologías llevan su color en el ícono (salvo cuando están activas) */}
+          {/* Cada item lleva su color en el ícono (salvo cuando está activo) */}
           <Icono
             size={20}
             className="shrink-0"

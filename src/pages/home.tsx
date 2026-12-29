@@ -164,10 +164,9 @@ export function Home() {
             Identidad
           </h1>
           <p className="mt-8 max-w-xl text-base sm:text-lg leading-relaxed font-medium text-sobre-fondo-suave">
-            Todos los proyectos de la oficina en un solo lugar: qué estilos
-            usamos, qué componentes se pueden reutilizar y quién tiene la culpa
-            de cada decisión de diseño. Navegá por el sidebar de la izquierda
-            para ver los proyectos y sus detalles.
+            Todo lo que usa la oficina en un solo lugar: qué estilos usamos, qué
+            componentes se pueden reutilizar y cómo armar tu propia página.
+            Navegá por el sidebar de la izquierda para ver cada sección.
           </p>
         </section>
 

@@ -1,7 +1,18 @@
-import type { Herramienta, Paso } from "./tecnologias";
-
 // CONTENIDO DE LA PÁGINA "RECURSOS" (/recursos)
 // Páginas recomendadas para fuentes, íconos, fondos, etc., y cómo usarlas.
+
+export interface Paso {
+  titulo: string;
+  texto: string;
+  codigo?: { lenguaje: string; contenido: string }[];
+  prompt?: string;
+}
+
+export interface Herramienta {
+  nombre: string;
+  url: string;
+  descripcion: string;
+}
 
 export const herramientas: { grupo: string; items: Herramienta[] }[] = [
   {
