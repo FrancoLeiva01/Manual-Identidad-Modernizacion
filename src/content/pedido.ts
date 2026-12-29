@@ -3,6 +3,7 @@ import { funcionalidades, libPara, usoRecurso } from "./extras";
 import { todosLosEfectos } from "./efectos";
 import { seccionTaste } from "./taste";
 import { seccionPersonalidad } from "./personalidades";
+import { seccionContenido } from "./contenidoEditor";
 import {
   buscarEsqueleto,
   footers,
@@ -58,6 +59,9 @@ export interface Pedido {
   taste: boolean;
   // Texto libre: "también necesito…"
   extra: string;
+  // Lo editado en "Resultado final" (claves en src/content/contenidoEditor.ts)
+  textos: Record<string, string>;
+  quitados: string[];
 }
 
 export interface Opcion {
@@ -172,6 +176,8 @@ export const PEDIDO_INICIAL: Pedido = {
   efectos: [],
   taste: true,
   extra: "",
+  textos: {},
+  quitados: [],
 };
 
 // Recursos de /recursos que se eligieron, con lo que tiene que hacer la IA con cada uno
@@ -326,6 +332,7 @@ export function generarPrompt(p: Pedido) {
     `## Páginas (${rutas.length})`,
     ...rutas,
     ``,
+    ...seccionContenido(p),
     ...seccionEfectos(p),
     ...seccionRecursos(p),
     ...seccionFunciones(p, fw.id),

@@ -259,7 +259,7 @@ function archivosDelProyecto(pedido: Pedido, prompt: string) {
 Este proyecto se arma a partir del pedido en \`PROMPT.md\`, hecho con la página
 "Crear tu página" del Manual de Identidad de la Secretaría de Modernización.
 
-- \`PROMPT.md\` es la especificación: paleta, esqueletos, rutas, funciones y stack.
+- \`PROMPT.md\` es la especificación: paleta, esqueletos, rutas, textos, funciones y stack.
   Seguila al pie de la letra; lo que no diga, decidilo vos con criterio.
 - Generá el proyecto en ESTA carpeta (no en una subcarpeta). Si usás un
   scaffolder, corrélo sobre la carpeta actual (por ejemplo \`npm create vite@latest .\`).

@@ -1,0 +1,126 @@
+/* Resultado final de Crear +. Los colores y las formas salen de tema.ts */
+.ed {
+  --e-f: var(--e-f0);
+  --e-t: var(--e-t0);
+  --e-b: var(--e-b0);
+  --e-bt: var(--e-bt0);
+  background: var(--e-f);
+  color: var(--e-t);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+/* Bloque invertido: fondo en el color del texto */
+.ed-inv {
+  --e-f: var(--e-t0);
+  --e-t: var(--e-f0);
+  --e-b: var(--e-a);
+  --e-bt: var(--e-at);
+  background: var(--e-f);
+  color: var(--e-t);
+}
+.ed-acento {
+  --e-f: var(--e-a);
+  --e-t: var(--e-at);
+  background: var(--e-a);
+  color: var(--e-at);
+}
+.ed-tit {
+  font-family: var(--e-letra);
+  font-weight: var(--e-peso);
+  letter-spacing: var(--e-espaciado);
+  text-transform: var(--e-mayus);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.ed-t1 { font-size: calc(clamp(2.1rem, 6.2cqw, 4.2rem) * var(--e-escala)); }
+.ed-t2 { font-size: calc(clamp(1.6rem, 3.6cqw, 2.4rem) * var(--e-escala)); }
+.ed-t3 { font-size: calc(1.2rem * var(--e-escala)); }
+.ed-suave { color: color-mix(in srgb, var(--e-t) 78%, var(--e-f)); }
+.ed-linea { border-color: color-mix(in srgb, var(--e-t) 18%, transparent); }
+.ed-card {
+  background: color-mix(in srgb, var(--e-t) 5%, var(--e-f));
+  border: var(--e-borde) solid color-mix(in srgb, var(--e-t) 18%, transparent);
+  border-radius: var(--e-r);
+}
+.ed-campo {
+  background: color-mix(in srgb, var(--e-t) 4%, var(--e-f));
+  border: 1px solid color-mix(in srgb, var(--e-t) 45%, var(--e-f));
+  border-radius: min(var(--e-rb), 14px);
+}
+.ed-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: var(--e-b);
+  color: var(--e-bt);
+  border: 2px solid var(--e-b);
+  border-radius: var(--e-rb);
+  box-shadow: var(--e-sombra);
+}
+.ed-boton-2 {
+  background: transparent;
+  color: var(--e-t);
+  border-color: color-mix(in srgb, var(--e-t) 45%, transparent);
+  box-shadow: none;
+}
+.ed-chico { padding: 0.45rem 0.95rem; font-size: 0.875rem; }
+.ed-icono {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--e-a);
+  color: var(--e-at);
+  border-radius: min(var(--e-r), 14px);
+}
+/* Lugar de una foto: dice qué imagen va ahí */
+.ed-foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  overflow: hidden;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--e-t);
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--e-a) 26%, transparent), transparent 62%),
+    color-mix(in srgb, var(--e-t) 13%, var(--e-f));
+}
+
+/* ── Edición ── */
+.ed-texto { cursor: text; border-radius: 3px; outline: 2px solid transparent; outline-offset: 3px; overflow-wrap: break-word; }
+.ed-texto:hover { outline: 1px dashed currentColor; }
+.ed-texto:focus { outline: 2px solid currentColor; }
+.ed-q { position: relative; }
+.ed-x {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: #fff;
+  background: #b91c1c;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+.ed-x-afuera { top: -0.8rem; right: -0.8rem; }
+/* Solo la × del bloque más chico que está debajo del mouse */
+.ed-q:hover:not(:has(.ed-q:hover)) > .ed-x,
+.ed-q:focus-within:not(:has(.ed-q:focus-within)) > .ed-x,
+.ed-x:focus-visible { opacity: 1; pointer-events: auto; }
+.ed-q:hover:not(:has(.ed-q:hover)):has(> .ed-x:hover) { outline: 2px solid #b91c1c; outline-offset: 2px; }
+/* El hueco entre el borde y la × de afuera no corta el hover */
+.ed-x-afuera::after { content: ""; position: absolute; inset: -4px; }

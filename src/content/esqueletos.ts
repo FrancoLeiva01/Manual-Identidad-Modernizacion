@@ -6,6 +6,8 @@ import * as M from "../components/esqueletos/vistasMovil";
 // Cada uno tiene una miniatura (Vista) y un texto (prompt) que describe la
 // estructura para que la IA la arme. Para sumar uno: dibujá la Vista en
 // src/components/esqueletos/vistas.tsx y agregalo a la lista que corresponda.
+// Para que se pueda editar en "Resultado final", sumá sus textos en
+// contenidoEditor.ts y su dibujo en src/components/editor/mapaVistas.ts.
 
 export type ParaQuien = "publico" | "interno" | "ambos";
 

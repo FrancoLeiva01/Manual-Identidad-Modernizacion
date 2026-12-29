@@ -13,6 +13,7 @@ import {
   Check,
   ChevronDown,
   Copy,
+  Pencil,
   Plus,
   RotateCcw,
   Sparkles,
@@ -65,6 +66,7 @@ import { GrillaEfectos } from "../components/efectos/GrillaEfectos";
 import { vistasHerramientas } from "../components/tecnologias/mapaHerramientas";
 import { ModalGenerar } from "../components/crear/ModalGenerar";
 import { ArranqueRapido } from "../components/crear/ArranqueRapido";
+import { ResultadoFinal } from "../components/crear/ResultadoFinal";
 import { MuestraPersonalidad } from "../components/crear/MuestraPersonalidad";
 import { piezasDe } from "../components/crear/piezas";
 import { personalidadDe, personalidades } from "../content/personalidades";
@@ -179,6 +181,11 @@ export function CrearPage() {
           {/* ═══ CARRITO ═══ */}
           <Carrito />
         </div>
+
+        {/* ═══ EDITOR ═══ */}
+        <ResultadoFinal>
+          <BotonGenerar />
+        </ResultadoFinal>
       </div>
 
       {/* Barra fija en celular: progreso + copiar */}
@@ -1172,6 +1179,27 @@ function useGenerar(pedido: Pedido, prompt: string) {
   return { copiado, copiar, abrir, modal };
 }
 
+function BotonGenerar() {
+  const { pedido } = usePedido();
+  const { copiado, abrir, modal } = useGenerar(pedido, generarPrompt(pedido));
+  return (
+    <div className="mt-5 flex justify-end">
+      <button
+        type="button"
+        onClick={abrir}
+        className={
+          "flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-black uppercase tracking-wide text-white shadow-lg transition-all active:scale-[0.98] sm:w-auto cursor-pointer " +
+          (copiado ? "bg-green-600" : "bg-marca hover:brightness-110")
+        }
+      >
+        {copiado ? <Check size={17} /> : <Sparkles size={17} />}
+        {copiado ? "¡Copiado!" : "Copiar prompt"}
+      </button>
+      {modal}
+    </div>
+  );
+}
+
 function Carrito() {
   const { pedido, elegidas, alternar, reiniciar } = usePedido();
   const [verPrompt, setVerPrompt] = useState(false);
@@ -1420,6 +1448,13 @@ function Carrito() {
             </span>
           </li>
         </ul>
+
+        <a
+          href="#crear-resultado"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-borde px-4 py-2.5 text-sm font-bold text-texto no-underline transition-colors hover:border-marca"
+        >
+          <Pencil size={15} /> Ver y editar el resultado
+        </a>
 
         <button
           type="button"

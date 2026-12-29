@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Dices, Undo2 } from "lucide-react";
+import { Undo2 } from "lucide-react";
 import { Marco } from "../esqueletos/Marco";
 import { aplicarCombo, combos, sorprender } from "../../content/combos";
 import { paletas } from "../../content/paletas";
 import { personalidadDe } from "../../content/personalidades";
 import { usePedido } from "../../context/pedido";
 import type { Pedido } from "../../content/pedido";
+import { BotonSorprendeme } from "./BotonSorprendeme";
 import { piezasDe } from "./piezas";
 
 // Combos listos y "Sorprendeme". Reemplazan lo elegido, así que cada uno se
@@ -43,14 +44,7 @@ export function ArranqueRapido() {
           <h2 className="text-lg font-black uppercase tracking-wide text-texto">Arrancá con un combo</h2>
           <p className="text-sm text-texto-suave">Completa todo de una y después cambiás lo que quieras.</p>
         </div>
-        <button
-          type="button"
-          onClick={tirarDados}
-          className="group inline-flex items-center gap-2 rounded-xl bg-texto px-4 py-2.5 text-sm font-bold text-superficie transition-all hover:-translate-y-px active:translate-y-0 active:scale-[0.98] cursor-pointer"
-        >
-          <Dices size={18} className="transition-transform duration-300 group-hover:rotate-12 group-active:rotate-180 motion-reduce:transform-none" />
-          Sorprendeme
-        </button>
+        <BotonSorprendeme onClick={tirarDados} />
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">

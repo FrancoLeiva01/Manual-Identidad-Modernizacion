@@ -50,7 +50,17 @@ export function PedidoProvider({ children }: { children: ReactNode }) {
         }),
       editarRuta: (id, cambios) =>
         setPedido((p) => ({ ...p, rutas: p.rutas.map((r) => (r.id === id ? { ...r, ...cambios } : r)) })),
-      quitarRuta: (id) => setPedido((p) => ({ ...p, rutas: p.rutas.filter((r) => r.id !== id) })),
+      // También se va lo que se haya editado de esa página
+      quitarRuta: (id) =>
+        setPedido((p) => {
+          const deOtra = (clave: string) => !clave.startsWith(`ruta-${id}.`);
+          return {
+            ...p,
+            rutas: p.rutas.filter((r) => r.id !== id),
+            textos: Object.fromEntries(Object.entries(p.textos).filter(([k]) => deOtra(k))),
+            quitados: p.quitados.filter(deOtra),
+          };
+        }),
       reiniciar: () => setPedido(PEDIDO_INICIAL),
     }),
     [pedido],

@@ -20,7 +20,7 @@ Stack: React 19 + TypeScript + Vite, Tailwind CSS v4, `react-router-dom` y `luci
 | Sección | Ruta | Qué hay |
 | --- | --- | --- |
 | **Home** | `/` | Presentación, **Fundamentos** de la marca (colores oficiales, tipografía, reglas del logo) y el carrusel del equipo |
-| **Crear +** | `/crear` | Armás tu página como un carrito (un combo listo o parte por parte: paleta, personalidad, Home, navbar, sidebar, footer, rutas extra, efectos y stack) y copiás un solo prompt para la IA. Lo elegido queda guardado en el navegador |
+| **Crear +** | `/crear` | Armás tu página como un carrito (un combo listo o parte por parte: paleta, personalidad, Home, navbar, sidebar, footer, rutas extra, efectos y stack) y copiás un solo prompt para la IA. Abajo de todo, **Resultado final** muestra la página en tamaño real: se cambian los textos tocándolos y se borra lo que no va, y todo eso sale en el prompt y en el zip. Lo elegido queda guardado en el navegador |
 | **Caja de herramientas** | `/paletas`, `/recursos`, `/layouts`, `/efectos`, `/navbars`, `/sidebars`, `/footers` | Paletas, páginas de fuentes/íconos/fondos, esqueletos de páginas, textos animados y efectos de mouse, y código de layouts para copiar. Todo se puede sumar a Crear + |
 | **Kit UI** | `/ui` | Botones, formularios, tablas, alertas, modal, etc., con vista previa en vivo y descarga en zip |
 
@@ -38,6 +38,8 @@ Todo se encuentra con el **buscador** de arriba (`Ctrl + K`). El sidebar se pued
 | `src/content/combos.ts` | Los combos listos y las reglas de "Sorprendeme" |
 | `src/content/taste.ts` | La taste skill que se instala con el prompt: versión, comando y reglas de diseño |
 | `src/content/pedido.ts` | Opciones de stack de Crear + y el armado del prompt final |
+| `src/content/contenidoEditor.ts` | Los textos de ejemplo de cada pieza en "Resultado final" y cómo lo editado pasa al prompt |
+| `src/components/editor/` | El editor de "Resultado final": cómo se dibuja cada pieza (`mapaVistas.ts` las une con los ids de `esqueletos.ts`) y el tema según paleta y personalidad |
 | `src/components/esqueletos/` | Las miniaturas de los esqueletos y el marco que las compone |
 | `src/components/home/` | Hero, Fundamentos, carrusel del equipo y foto de fondo del Home |
 | `src/components/tecnologias/` | Los bloques de /paletas y /recursos (tarjetas de paletas, mini vistas de las páginas, paso a paso) |
