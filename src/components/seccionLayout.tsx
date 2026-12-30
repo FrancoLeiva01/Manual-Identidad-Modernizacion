@@ -48,13 +48,6 @@ export function SeccionLayout({
               {descripcion}
             </p>
           </div>
-          {ejemplo && (
-            <img
-              src={ejemplo.src}
-              alt={ejemplo.alt}
-              className="max-h-96 max-w-full rounded-xl border border-sobre-fondo-borde shadow-lg xl:justify-self-end"
-            />
-          )}
         </section>
 
         {children ?? (

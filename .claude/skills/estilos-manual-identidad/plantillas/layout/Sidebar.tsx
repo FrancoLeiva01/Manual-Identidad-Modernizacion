@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import {
+  ChevronRight,
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
+  X,
+} from "lucide-react";
 import { proyectos } from "../content/proyectos";
 
 // Cambiá estas rutas por los logos que correspondan
@@ -56,7 +62,11 @@ export function Sidebar() {
             }
           >
             {!mini && (
-              <Link to="/" onClick={cerrar} className="flex min-w-0 items-center">
+              <Link
+                to="/"
+                onClick={cerrar}
+                className="flex min-w-0 items-center"
+              >
                 {/* Modo claro */}
                 <img
                   src={LOGO_CLARO}
@@ -129,7 +139,9 @@ export function Sidebar() {
                       <Icono size={20} className="shrink-0" />
                       {!mini && (
                         <>
-                          <span className="min-w-0 flex-1 truncate">{p.nombre}</span>
+                          <span className="min-w-0 flex-1 truncate">
+                            {p.nombre}
+                          </span>
                           {/* Detalle: flechita que se asoma al pasar o en el activo */}
                           <ChevronRight
                             size={16}
@@ -150,7 +162,7 @@ export function Sidebar() {
           </nav>
 
           {/* FOOTER: card tipo "usuario" */}
-          <div className="mt-4 px-3">
+          {/* <div className="mt-4 px-3">
             {mini ? (
               <div
                 title="Secretaría de Modernización"
@@ -173,7 +185,7 @@ export function Sidebar() {
                 </div>
               </div>
             )}
-          </div>
+          </div> */}
         </aside>
       </div>
     </>

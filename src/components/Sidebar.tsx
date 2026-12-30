@@ -1,8 +1,4 @@
-import {
-  useState,
-  type ComponentType,
-  type CSSProperties,
-} from "react";
+import { useState, type ComponentType, type CSSProperties } from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
   ChevronRight,
@@ -43,7 +39,12 @@ const CAJA_HERRAMIENTAS = [
         icono: LayoutTemplate,
         color: "#10b981",
       },
-      { to: "/efectos", nombre: "Efectos", icono: WandSparkles, color: "#e11d48" },
+      {
+        to: "/efectos",
+        nombre: "Efectos",
+        icono: WandSparkles,
+        color: "#e11d48",
+      },
     ],
   },
   {
@@ -173,10 +174,10 @@ export function Sidebar() {
               onClick={cerrar}
               title="Crear tu página"
               className={({ isActive }) =>
-                "group relative flex items-center gap-2 rounded-xl bg-marca font-black uppercase tracking-wide text-white no-underline shadow-lg shadow-marca/30 transition-all hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 " +
+                "group relative flex items-center gap-2 rounded-xl bg-marca font-black uppercase tracking-wide text-white no-underline transition-all hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 " +
                 (mini ? "justify-center py-3 " : "px-4 py-3 text-sm ") +
                 (isActive
-                  ? "ring-2 ring-texto ring-offset-2 ring-offset-transparent"
+                  ? "ring-2 ring-orange-300 ring-offset-2 ring-offset-transparent"
                   : "")
               }
             >
